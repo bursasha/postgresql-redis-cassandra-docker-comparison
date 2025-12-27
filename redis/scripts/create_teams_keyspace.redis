@@ -1,0 +1,84 @@
+------------------------------------------------------------------------------------------------------------------------
+-- Redis data create script – "Teams" (Formula 1 2018 DB).
+
+-- Description:
+--     This script initializes the "Teams" dataset in Redis using Hashes.
+--     Each team is stored as a separate Redis Hash under a key: teams:<id>,
+--     where <id> is the team identifier (1–10), matching the relational Teams.id column.
+
+-- Key design:
+--     - Key pattern:
+--         - teams:<id>.
+
+--     - Hash fields per team:
+--         - name – full constructor team name.
+--         - nation – country whose licence the team races under.
+--         - headquarters_country – country of the team HQ.
+--         - headquarters_city – city of the team HQ.
+--         - team_director – team (managing) director.
+--         - technical_director – chief technical lead.
+--         - season_budget_usd – season budget in USD.
+
+-- Workflow:
+--     1. For each team id from 1 to 10:
+--         - Create / update the Hash key teams:<id>.
+--         - Set all logical fields using HSET.
+--     2. Existing keys with the same name will be overwritten field-by-field
+--        (HSET is idempotent for re-runs of this script).
+
+-- Usage:
+--     - To inspect a specific team:
+--           HGETALL teams:1
+--     - To list all team keys:
+--           KEYS teams:*
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Mercedes Team
+HSET teams:1 name "Mercedes-AMG Petronas F1 Team" nation "Germany"
+HSET teams:1 headquarters_country "United Kingdom" headquarters_city "Brackley"
+HSET teams:1 team_director "Toto Wolff" technical_director "James Allison" season_budget_usd 400000000
+
+-- 2. Ferrari Team
+HSET teams:2 name "Scuderia Ferrari" nation "Italy"
+HSET teams:2 headquarters_country "Italy" headquarters_city "Maranello"
+HSET teams:2 team_director "Maurizio Arrivabene" technical_director "Mattia Binotto" season_budget_usd 410000000
+
+-- 3. Aston Martin Team
+HSET teams:3 name "Aston Martin Red Bull Racing" nation "Austria"
+HSET teams:3 headquarters_country "United Kingdom" headquarters_city "Milton Keynes"
+HSET teams:3 team_director "Christian Horner" technical_director "Adrian Newey" season_budget_usd 310000000
+
+-- 4. Williams Team
+HSET teams:4 name "Williams Martini Racing" nation "United Kingdom"
+HSET teams:4 headquarters_country "United Kingdom" headquarters_city "Grove"
+HSET teams:4 team_director "Claire Williams" technical_director "Paddy Lowe" season_budget_usd 150000000
+
+-- 5. Renault Team
+HSET teams:5 name "Renault Sport F1 Team" nation "France"
+HSET teams:5 headquarters_country "United Kingdom" headquarters_city "Enstone"
+HSET teams:5 team_director "Cyril Abiteboul" technical_director "Bob Bell" season_budget_usd 190000000
+
+-- 6. Toro Rosso Team
+HSET teams:6 name "Scuderia Toro Rosso" nation "Italy"
+HSET teams:6 headquarters_country "Italy" headquarters_city "Faenza"
+HSET teams:6 team_director "Franz Tost" technical_director "Jody Egginton" season_budget_usd 150000000
+
+-- 7. Force India Team
+HSET teams:7 name "Sahara Force India F1 Team" nation "India"
+HSET teams:7 headquarters_country "United Kingdom" headquarters_city "Silverstone"
+HSET teams:7 team_director "Otmar Szafnauer" technical_director "Andrew Green" season_budget_usd 120000000
+
+-- 8. McLaren Team
+HSET teams:8 name "McLaren F1 Team" nation "United Kingdom"
+HSET teams:8 headquarters_country "United Kingdom" headquarters_city "Woking"
+HSET teams:8 team_director "Zak Brown" technical_director "Tim Goss" season_budget_usd 220000000
+
+-- 9. Alfa Romeo Team
+HSET teams:9 name "Alfa Romeo Sauber F1 Team" nation "Switzerland"
+HSET teams:9 headquarters_country "Switzerland" headquarters_city "Hinwil"
+HSET teams:9 team_director "Frédéric Vasseur" technical_director "Simone Resta" season_budget_usd 135000000
+
+-- 10. Haas Team
+HSET teams:10 name "Haas F1 Team" nation "United States"
+HSET teams:10 headquarters_country "United States" headquarters_city "Kannapolis"
+HSET teams:10 team_director "Günther Steiner" technical_director "Rob Taylor" season_budget_usd 130000000

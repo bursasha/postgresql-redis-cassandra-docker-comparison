@@ -1,0 +1,22 @@
+date,country,city,track,temperature_c,was_rainy,laps,fans
+2018-03-25,Australia,Melbourne,Albert Park,23,false,58,100000
+2018-04-08,Bahrain,Sakhir,Bahrain International Circuit,26,false,57,95000
+2018-04-15,China,Shanghai,Shanghai International Circuit,19,false,56,145000
+2018-04-29,Azerbaijan,Baku,Baku City Circuit,17,false,51,75000
+2018-05-13,Spain,Barcelona,Circuit de Barcelona-Catalunya,22,false,66,92000
+2018-05-27,Monaco,Monte Carlo,Circuit de Monaco,22,false,78,37000
+2018-06-10,Canada,Montreal,Circuit Gilles-Villeneuve,25,false,70,95000
+2018-06-24,France,Le Castellet,Circuit Paul Ricard,27,false,53,65000
+2018-07-01,Austria,Spielberg,Red Bull Ring,24,false,71,90000
+2018-07-08,United Kingdom,Silverstone,Silverstone Circuit,24,false,52,140000
+2018-07-22,Germany,Hockenheim,Hockenheimring,28,true,67,71000
+2018-07-29,Hungary,Budapest,Hungaroring,31,true,70,79000
+2018-08-26,Belgium,Spa,Circuit de Spa-Francorchamps,21,false,44,250000
+2018-09-02,Italy,Monza,Autodromo Nazionale Monza,23,false,53,93000
+2018-09-16,Singapore,Singapore,Marina Bay Street Circuit,31,true,61,263000
+2018-09-30,Russia,Sochi,Sochi Autodrom,26,false,53,55000
+2018-10-07,Japan,Suzuka,Suzuka International Racing Course,27,false,53,155000
+2018-10-21,United States,Austin,Circuit of the Americas,19,true,56,263000
+2018-10-28,Mexico,Mexico City,Autódromo Hermanos Rodríguez,18,false,71,135000
+2018-11-11,Brazil,São Paulo,Interlagos Circuit,22,true,71,78000
+2018-11-25,United Arab Emirates,Abu Dhabi,Yas Marina Circuit,28,false,55,60000

@@ -1,0 +1,119 @@
+------------------------------------------------------------------------------------------------------------------------
+-- Redis data create script – "Races" (Formula 1 2018 DB).
+
+-- Description:
+--     This script initializes the "Races" dataset in Redis using Hashes.
+--     Each race is stored as a separate Redis Hash under a key: races:<id>,
+--     where <id> is the race identifier (1–21), matching the relational Races.id column.
+
+-- Key design:
+--     - Key pattern:
+--         - races:<id>.
+
+--     - Hash fields per race:
+--         - date – race date in ISO format (YYYY-MM-DD).
+--         - country – country where the race took place.
+--         - city – city of the circuit.
+--         - track – name of the circuit.
+--         - temperature_c – air temperature during the race (in °C).
+--         - was_rainy – whether the race was rainy ("true"/"false" as string).
+--         - laps – number of laps in the race.
+--         - fans – number of spectators (attendance).
+
+-- Workflow:
+--     1. For each race id from 1 to 21:
+--         - Create / update the Hash key races:<id>.
+--         - Set all logical fields using HSET.
+--     2. Existing keys with the same name will be overwritten field-by-field
+--        (HSET is idempotent for re-runs of this script).
+
+-- Usage:
+--     - To inspect a specific race:
+--           HGETALL races:1
+--     - To list all race keys:
+--           KEYS races:*
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne)
+HSET races:1 date "2018-03-25" country "Australia" city "Melbourne" track "Albert Park"
+HSET races:1 temperature_c 23 was_rainy "false" laps 58 fans 100000
+
+-- 2. Bahrain Grand Prix (Sakhir)
+HSET races:2 date "2018-04-08" country "Bahrain" city "Sakhir" track "Bahrain International Circuit"
+HSET races:2 temperature_c 26 was_rainy "false" laps 57 fans 95000
+
+-- 3. Chinese Grand Prix (Shanghai)
+HSET races:3 date "2018-04-15" country "China" city "Shanghai" track "Shanghai International Circuit"
+HSET races:3 temperature_c 19 was_rainy "false" laps 56 fans 145000
+
+-- 4. Azerbaijan Grand Prix (Baku)
+HSET races:4 date "2018-04-29" country "Azerbaijan" city "Baku" track "Baku City Circuit"
+HSET races:4 temperature_c 17 was_rainy "false" laps 51 fans 75000
+
+-- 5. Spanish Grand Prix (Barcelona)
+HSET races:5 date "2018-05-13" country "Spain" city "Barcelona" track "Circuit de Barcelona-Catalunya"
+HSET races:5 temperature_c 22 was_rainy "false" laps 66 fans 92000
+
+-- 6. Monaco Grand Prix (Monte Carlo)
+HSET races:6 date "2018-05-27" country "Monaco" city "Monte Carlo" track "Circuit de Monaco"
+HSET races:6 temperature_c 22 was_rainy "false" laps 78 fans 37000
+
+-- 7. Canadian Grand Prix (Montreal)
+HSET races:7 date "2018-06-10" country "Canada" city "Montreal" track "Circuit Gilles-Villeneuve"
+HSET races:7 temperature_c 25 was_rainy "false" laps 70 fans 95000
+
+-- 8. French Grand Prix (Le Castellet)
+HSET races:8 date "2018-06-24" country "France" city "Le Castellet" track "Circuit Paul Ricard"
+HSET races:8 temperature_c 27 was_rainy "false" laps 53 fans 65000
+
+-- 9. Austrian Grand Prix (Spielberg)
+HSET races:9 date "2018-07-01" country "Austria" city "Spielberg" track "Red Bull Ring"
+HSET races:9 temperature_c 24 was_rainy "false" laps 71 fans 90000
+
+-- 10. British Grand Prix (Silverstone)
+HSET races:10 date "2018-07-08" country "United Kingdom" city "Silverstone" track "Silverstone Circuit"
+HSET races:10 temperature_c 24 was_rainy "false" laps 52 fans 140000
+
+-- 11. German Grand Prix (Hockenheim)
+HSET races:11 date "2018-07-22" country "Germany" city "Hockenheim" track "Hockenheimring"
+HSET races:11 temperature_c 28 was_rainy "true" laps 67 fans 71000
+
+-- 12. Hungarian Grand Prix (Budapest)
+HSET races:12 date "2018-07-29" country "Hungary" city "Budapest" track "Hungaroring"
+HSET races:12 temperature_c 31 was_rainy "true" laps 70 fans 79000
+
+-- 13. Belgian Grand Prix (Spa)
+HSET races:13 date "2018-08-26" country "Belgium" city "Spa" track "Circuit de Spa-Francorchamps"
+HSET races:13 temperature_c 21 was_rainy "false" laps 44 fans 250000
+
+-- 14. Italian Grand Prix (Monza)
+HSET races:14 date "2018-09-02" country "Italy" city "Monza" track "Autodromo Nazionale Monza"
+HSET races:14 temperature_c 23 was_rainy "false" laps 53 fans 93000
+
+-- 15. Singapore Grand Prix (Singapore)
+HSET races:15 date "2018-09-16" country "Singapore" city "Singapore" track "Marina Bay Street Circuit"
+HSET races:15 temperature_c 31 was_rainy "true" laps 61 fans 263000
+
+-- 16. Russian Grand Prix (Sochi)
+HSET races:16 date "2018-09-30" country "Russia" city "Sochi" track "Sochi Autodrom"
+HSET races:16 temperature_c 26 was_rainy "false" laps 53 fans 55000
+
+-- 17. Japanese Grand Prix (Suzuka)
+HSET races:17 date "2018-10-07" country "Japan" city "Suzuka" track "Suzuka International Racing Course"
+HSET races:17 temperature_c 27 was_rainy "false" laps 53 fans 155000
+
+-- 18. United States Grand Prix (Austin)
+HSET races:18 date "2018-10-21" country "United States" city "Austin" track "Circuit of the Americas"
+HSET races:18 temperature_c 19 was_rainy "true" laps 56 fans 263000
+
+-- 19. Mexican Grand Prix (Mexico City)
+HSET races:19 date "2018-10-28" country "Mexico" city "Mexico City" track "Autódromo Hermanos Rodríguez"
+HSET races:19 temperature_c 18 was_rainy "false" laps 71 fans 135000
+
+-- 20. Brazilian Grand Prix (São Paulo)
+HSET races:20 date "2018-11-11" country "Brazil" city "São Paulo" track "Interlagos Circuit"
+HSET races:20 temperature_c 22 was_rainy "true" laps 71 fans 78000
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi)
+HSET races:21 date "2018-11-25" country "United Arab Emirates" city "Abu Dhabi" track "Yas Marina Circuit"
+HSET races:21 temperature_c 28 was_rainy "false" laps 55 fans 60000

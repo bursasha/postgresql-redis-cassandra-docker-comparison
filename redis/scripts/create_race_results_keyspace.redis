@@ -1,0 +1,1333 @@
+------------------------------------------------------------------------------------------------------------------------
+-- Redis data create script – "Race_Results" (Formula 1 2018 DB).
+
+-- Description:
+--     This script initializes the "Race_Results" dataset in Redis using Hashes.
+--     Each race result entry is stored as a separate Redis Hash under a composite key:
+--     race_results:<race_id>:<driver_id>, where <race_id> is the race identifier and
+--     <driver_id> is the driver identifier. Each entry represents the performance of
+--     one driver in one specific race of the 2018 Formula 1 season.
+
+-- Key design:
+--     - Key pattern:
+--         - race_results:<race_id>:<driver_id>.
+--
+--     - Hash fields per result:
+--         - race_id – foreign key reference to "Races" dataset (races:<race_id>).
+--         - driver_id – foreign key reference to "Drivers" dataset (drivers:<driver_id>).
+--         - start_position – grid starting position (integer > 0).
+--         - finish_position – finishing position (integer > 0).
+--         - score – points awarded to the driver (integer ≥ 0).
+--         - was_race_record – whether the driver set the race lap record ("true"/"false").
+
+-- Workflow:
+--     1. For each driver and each race:
+--         - Create a new Hash key race_results:<race_id>:<driver_id>.
+--         - Populate all logical fields using HSET.
+--     2. The script can be safely re-run:
+--         HSET overwrites individual fields without deleting the key.
+
+-- Usage:
+--     - To inspect a specific race result:
+--           HGETALL race_results:1:1
+--     - To list all result entries:
+--           KEYS race_results:*
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Lewis Hamilton
+HSET race_results:1:1 race_id 1 driver_id 1 start_position 1 finish_position 2 score 18 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Lewis Hamilton
+HSET race_results:2:1 race_id 2 driver_id 1 start_position 9 finish_position 3 score 15 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Lewis Hamilton
+HSET race_results:3:1 race_id 3 driver_id 1 start_position 4 finish_position 4 score 12 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Lewis Hamilton
+HSET race_results:4:1 race_id 4 driver_id 1 start_position 2 finish_position 1 score 25 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Lewis Hamilton
+HSET race_results:5:1 race_id 5 driver_id 1 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Lewis Hamilton
+HSET race_results:6:1 race_id 6 driver_id 1 start_position 3 finish_position 3 score 15 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Lewis Hamilton
+HSET race_results:7:1 race_id 7 driver_id 1 start_position 4 finish_position 5 score 10 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Lewis Hamilton
+HSET race_results:8:1 race_id 8 driver_id 1 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Lewis Hamilton
+HSET race_results:9:1 race_id 9 driver_id 1 start_position 2 finish_position 20 score 0 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Lewis Hamilton
+HSET race_results:10:1 race_id 10 driver_id 1 start_position 1 finish_position 2 score 18 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Lewis Hamilton
+HSET race_results:11:1 race_id 11 driver_id 1 start_position 14 finish_position 1 score 25 was_race_record "true"
+
+-- 12. Hungarian Grand Prix (Budapest), Lewis Hamilton
+HSET race_results:12:1 race_id 12 driver_id 1 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Lewis Hamilton
+HSET race_results:13:1 race_id 13 driver_id 1 start_position 1 finish_position 2 score 18 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Lewis Hamilton
+HSET race_results:14:1 race_id 14 driver_id 1 start_position 3 finish_position 1 score 25 was_race_record "true"
+
+-- 15. Singapore Grand Prix (Singapore), Lewis Hamilton
+HSET race_results:15:1 race_id 15 driver_id 1 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Lewis Hamilton
+HSET race_results:16:1 race_id 16 driver_id 1 start_position 2 finish_position 1 score 25 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Lewis Hamilton
+HSET race_results:17:1 race_id 17 driver_id 1 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Lewis Hamilton
+HSET race_results:18:1 race_id 18 driver_id 1 start_position 1 finish_position 3 score 15 was_race_record "true"
+
+-- 19. Mexican Grand Prix (Mexico City), Lewis Hamilton
+HSET race_results:19:1 race_id 19 driver_id 1 start_position 3 finish_position 4 score 12 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Lewis Hamilton
+HSET race_results:20:1 race_id 20 driver_id 1 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Lewis Hamilton
+HSET race_results:21:1 race_id 21 driver_id 1 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- Australian Grand Prix (Melbourne), Valtteri Bottas
+HSET race_results:1:4 race_id 1 driver_id 4 start_position 15 finish_position 8 score 4 was_race_record "false"
+
+-- Bahrain Grand Prix (Sakhir), Valtteri Bottas
+HSET race_results:2:4 race_id 2 driver_id 4 start_position 3 finish_position 2 score 18 was_race_record "true"
+
+-- Chinese Grand Prix (Shanghai), Valtteri Bottas
+HSET race_results:3:4 race_id 3 driver_id 4 start_position 3 finish_position 2 score 18 was_race_record "false"
+
+-- Azerbaijan Grand Prix (Baku), Valtteri Bottas
+HSET race_results:4:4 race_id 4 driver_id 4 start_position 3 finish_position 14 score 0 was_race_record "true"
+
+-- Spanish Grand Prix (Barcelona), Valtteri Bottas
+HSET race_results:5:4 race_id 5 driver_id 4 start_position 2 finish_position 2 score 18 was_race_record "false"
+
+-- Monaco Grand Prix (Monte Carlo), Valtteri Bottas
+HSET race_results:6:4 race_id 6 driver_id 4 start_position 5 finish_position 5 score 10 was_race_record "false"
+
+-- Canadian Grand Prix (Montreal), Valtteri Bottas
+HSET race_results:7:4 race_id 7 driver_id 4 start_position 2 finish_position 2 score 18 was_race_record "false"
+
+-- French Grand Prix (Le Castellet), Valtteri Bottas
+HSET race_results:8:4 race_id 8 driver_id 4 start_position 2 finish_position 7 score 6 was_race_record "true"
+
+-- Austrian Grand Prix (Spielberg), Valtteri Bottas
+HSET race_results:9:4 race_id 9 driver_id 4 start_position 1 finish_position 20 score 0 was_race_record "false"
+
+-- British Grand Prix (Silverstone), Valtteri Bottas
+HSET race_results:10:4 race_id 10 driver_id 4 start_position 4 finish_position 4 score 12 was_race_record "false"
+
+-- German Grand Prix (Hockenheim), Valtteri Bottas
+HSET race_results:11:4 race_id 11 driver_id 4 start_position 2 finish_position 2 score 18 was_race_record "false"
+
+-- Hungarian Grand Prix (Budapest), Valtteri Bottas
+HSET race_results:12:4 race_id 12 driver_id 4 start_position 2 finish_position 5 score 10 was_race_record "false"
+
+-- Belgian Grand Prix (Spa), Valtteri Bottas
+HSET race_results:13:4 race_id 13 driver_id 4 start_position 17 finish_position 4 score 12 was_race_record "true"
+
+-- Italian Grand Prix (Monza), Valtteri Bottas
+HSET race_results:14:4 race_id 14 driver_id 4 start_position 4 finish_position 3 score 15 was_race_record "false"
+
+-- Singapore Grand Prix (Singapore), Valtteri Bottas
+HSET race_results:15:4 race_id 15 driver_id 4 start_position 4 finish_position 4 score 12 was_race_record "false"
+
+-- Russian Grand Prix (Sochi), Valtteri Bottas
+HSET race_results:16:4 race_id 16 driver_id 4 start_position 1 finish_position 2 score 18 was_race_record "true"
+
+-- Japanese Grand Prix (Suzuka), Valtteri Bottas
+HSET race_results:17:4 race_id 17 driver_id 4 start_position 2 finish_position 2 score 18 was_race_record "false"
+
+-- United States Grand Prix (Austin), Valtteri Bottas
+HSET race_results:18:4 race_id 18 driver_id 4 start_position 3 finish_position 5 score 10 was_race_record "false"
+
+-- Mexican Grand Prix (Mexico City), Valtteri Bottas
+HSET race_results:19:4 race_id 19 driver_id 4 start_position 5 finish_position 5 score 10 was_race_record "true"
+
+-- Brazilian Grand Prix (São Paulo), Valtteri Bottas
+HSET race_results:20:4 race_id 20 driver_id 4 start_position 3 finish_position 5 score 10 was_race_record "true"
+
+-- Abu Dhabi Grand Prix (Abu Dhabi), Valtteri Bottas
+HSET race_results:21:4 race_id 21 driver_id 4 start_position 2 finish_position 5 score 10 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- Australian Grand Prix (Melbourne), Sebastian Vettel
+HSET race_results:1:2 race_id 1 driver_id 2 start_position 3 finish_position 1 score 25 was_race_record "false"
+
+-- Bahrain Grand Prix (Sakhir), Sebastian Vettel
+HSET race_results:2:2 race_id 2 driver_id 2 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- Chinese Grand Prix (Shanghai), Sebastian Vettel
+HSET race_results:3:2 race_id 3 driver_id 2 start_position 1 finish_position 8 score 4 was_race_record "false"
+
+-- Azerbaijan Grand Prix (Baku), Sebastian Vettel
+HSET race_results:4:2 race_id 4 driver_id 2 start_position 1 finish_position 4 score 12 was_race_record "false"
+
+-- Spanish Grand Prix (Barcelona), Sebastian Vettel
+HSET race_results:5:2 race_id 5 driver_id 2 start_position 3 finish_position 4 score 12 was_race_record "false"
+
+-- Monaco Grand Prix (Monte Carlo), Sebastian Vettel
+HSET race_results:6:2 race_id 6 driver_id 2 start_position 2 finish_position 2 score 18 was_race_record "false"
+
+-- Canadian Grand Prix (Montreal), Sebastian Vettel
+HSET race_results:7:2 race_id 7 driver_id 2 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- French Grand Prix (Le Castellet), Sebastian Vettel
+HSET race_results:8:2 race_id 8 driver_id 2 start_position 3 finish_position 5 score 10 was_race_record "false"
+
+-- Austrian Grand Prix (Spielberg), Sebastian Vettel
+HSET race_results:9:2 race_id 9 driver_id 2 start_position 6 finish_position 3 score 15 was_race_record "false"
+
+-- British Grand Prix (Silverstone), Sebastian Vettel
+HSET race_results:10:2 race_id 10 driver_id 2 start_position 2 finish_position 1 score 25 was_race_record "true"
+
+-- German Grand Prix (Hockenheim), Sebastian Vettel
+HSET race_results:11:2 race_id 11 driver_id 2 start_position 1 finish_position 20 score 0 was_race_record "false"
+
+-- Hungarian Grand Prix (Budapest), Sebastian Vettel
+HSET race_results:12:2 race_id 12 driver_id 2 start_position 4 finish_position 2 score 18 was_race_record "false"
+
+-- Belgian Grand Prix (Spa), Sebastian Vettel
+HSET race_results:13:2 race_id 13 driver_id 2 start_position 2 finish_position 1 score 25 was_race_record "false"
+
+-- Italian Grand Prix (Monza), Sebastian Vettel
+HSET race_results:14:2 race_id 14 driver_id 2 start_position 2 finish_position 4 score 12 was_race_record "false"
+
+-- Singapore Grand Prix (Singapore), Sebastian Vettel
+HSET race_results:15:2 race_id 15 driver_id 2 start_position 3 finish_position 3 score 15 was_race_record "false"
+
+-- Russian Grand Prix (Sochi), Sebastian Vettel
+HSET race_results:16:2 race_id 16 driver_id 2 start_position 3 finish_position 3 score 15 was_race_record "false"
+
+-- Japanese Grand Prix (Suzuka), Sebastian Vettel
+HSET race_results:17:2 race_id 17 driver_id 2 start_position 8 finish_position 6 score 8 was_race_record "true"
+
+-- United States Grand Prix (Austin), Sebastian Vettel
+HSET race_results:18:2 race_id 18 driver_id 2 start_position 5 finish_position 4 score 12 was_race_record "false"
+
+-- Mexican Grand Prix (Mexico City), Sebastian Vettel
+HSET race_results:19:2 race_id 19 driver_id 2 start_position 4 finish_position 2 score 18 was_race_record "false"
+
+-- Brazilian Grand Prix (São Paulo), Sebastian Vettel
+HSET race_results:20:2 race_id 20 driver_id 2 start_position 2 finish_position 6 score 8 was_race_record "false"
+
+-- Abu Dhabi Grand Prix (Abu Dhabi), Sebastian Vettel
+HSET race_results:21:2 race_id 21 driver_id 2 start_position 3 finish_position 2 score 18 was_race_record "true"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Kimi Räikkönen
+HSET race_results:1:3 race_id 1 driver_id 3 start_position 2 finish_position 3 score 15 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Kimi Räikkönen
+HSET race_results:2:3 race_id 2 driver_id 3 start_position 2 finish_position 20 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Kimi Räikkönen
+HSET race_results:3:3 race_id 3 driver_id 3 start_position 2 finish_position 3 score 15 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Kimi Räikkönen
+HSET race_results:4:3 race_id 4 driver_id 3 start_position 6 finish_position 2 score 18 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Kimi Räikkönen
+HSET race_results:5:3 race_id 5 driver_id 3 start_position 4 finish_position 20 score 0 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Kimi Räikkönen
+HSET race_results:6:3 race_id 6 driver_id 3 start_position 4 finish_position 4 score 12 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Kimi Räikkönen
+HSET race_results:7:3 race_id 7 driver_id 3 start_position 5 finish_position 6 score 8 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Kimi Räikkönen
+HSET race_results:8:3 race_id 8 driver_id 3 start_position 6 finish_position 3 score 15 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Kimi Räikkönen
+HSET race_results:9:3 race_id 9 driver_id 3 start_position 3 finish_position 2 score 18 was_race_record "true"
+
+-- 10. British Grand Prix (Silverstone), Kimi Räikkönen
+HSET race_results:10:3 race_id 10 driver_id 3 start_position 3 finish_position 3 score 15 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Kimi Räikkönen
+HSET race_results:11:3 race_id 11 driver_id 3 start_position 3 finish_position 3 score 15 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Kimi Räikkönen
+HSET race_results:12:3 race_id 12 driver_id 3 start_position 3 finish_position 3 score 15 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Kimi Räikkönen
+HSET race_results:13:3 race_id 13 driver_id 3 start_position 6 finish_position 20 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Kimi Räikkönen
+HSET race_results:14:3 race_id 14 driver_id 3 start_position 1 finish_position 2 score 18 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Kimi Räikkönen
+HSET race_results:15:3 race_id 15 driver_id 3 start_position 5 finish_position 5 score 10 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Kimi Räikkönen
+HSET race_results:16:3 race_id 16 driver_id 3 start_position 4 finish_position 4 score 12 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Kimi Räikkönen
+HSET race_results:17:3 race_id 17 driver_id 3 start_position 4 finish_position 5 score 10 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Kimi Räikkönen
+HSET race_results:18:3 race_id 18 driver_id 3 start_position 2 finish_position 1 score 25 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Kimi Räikkönen
+HSET race_results:19:3 race_id 19 driver_id 3 start_position 6 finish_position 3 score 15 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Kimi Räikkönen
+HSET race_results:20:3 race_id 20 driver_id 3 start_position 4 finish_position 3 score 15 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Kimi Räikkönen
+HSET race_results:21:3 race_id 21 driver_id 3 start_position 4 finish_position 20 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Max Verstappen
+HSET race_results:1:6 race_id 1 driver_id 6 start_position 4 finish_position 6 score 8 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Max Verstappen
+HSET race_results:2:6 race_id 2 driver_id 6 start_position 15 finish_position 20 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Max Verstappen
+HSET race_results:3:6 race_id 3 driver_id 6 start_position 5 finish_position 5 score 10 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Max Verstappen
+HSET race_results:4:6 race_id 4 driver_id 6 start_position 5 finish_position 20 score 0 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Max Verstappen
+HSET race_results:5:6 race_id 5 driver_id 6 start_position 5 finish_position 3 score 15 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Max Verstappen
+HSET race_results:6:6 race_id 6 driver_id 6 start_position 20 finish_position 9 score 2 was_race_record "true"
+
+-- 7. Canadian Grand Prix (Montreal), Max Verstappen
+HSET race_results:7:6 race_id 7 driver_id 6 start_position 3 finish_position 3 score 15 was_race_record "true"
+
+-- 8. French Grand Prix (Le Castellet), Max Verstappen
+HSET race_results:8:6 race_id 8 driver_id 6 start_position 4 finish_position 2 score 18 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Max Verstappen
+HSET race_results:9:6 race_id 9 driver_id 6 start_position 4 finish_position 1 score 25 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Max Verstappen
+HSET race_results:10:6 race_id 10 driver_id 6 start_position 5 finish_position 15 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Max Verstappen
+HSET race_results:11:6 race_id 11 driver_id 6 start_position 4 finish_position 4 score 12 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Max Verstappen
+HSET race_results:12:6 race_id 12 driver_id 6 start_position 7 finish_position 20 score 0 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Max Verstappen
+HSET race_results:13:6 race_id 13 driver_id 6 start_position 7 finish_position 3 score 15 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Max Verstappen
+HSET race_results:14:6 race_id 14 driver_id 6 start_position 5 finish_position 5 score 10 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Max Verstappen
+HSET race_results:15:6 race_id 15 driver_id 6 start_position 2 finish_position 2 score 18 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Max Verstappen
+HSET race_results:16:6 race_id 16 driver_id 6 start_position 19 finish_position 5 score 10 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Max Verstappen
+HSET race_results:17:6 race_id 17 driver_id 6 start_position 3 finish_position 3 score 15 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Max Verstappen
+HSET race_results:18:6 race_id 18 driver_id 6 start_position 18 finish_position 2 score 18 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Max Verstappen
+HSET race_results:19:6 race_id 19 driver_id 6 start_position 2 finish_position 1 score 25 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Max Verstappen
+HSET race_results:20:6 race_id 20 driver_id 6 start_position 5 finish_position 2 score 18 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Max Verstappen
+HSET race_results:21:6 race_id 21 driver_id 6 start_position 6 finish_position 3 score 15 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Daniel Ricciardo
+HSET race_results:1:5 race_id 1 driver_id 5 start_position 8 finish_position 4 score 12 was_race_record "true"
+
+-- 2. Bahrain Grand Prix (Sakhir), Daniel Ricciardo
+HSET race_results:2:5 race_id 2 driver_id 5 start_position 4 finish_position 20 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Daniel Ricciardo
+HSET race_results:3:5 race_id 3 driver_id 5 start_position 6 finish_position 1 score 25 was_race_record "true"
+
+-- 4. Azerbaijan Grand Prix (Baku), Daniel Ricciardo
+HSET race_results:4:5 race_id 4 driver_id 5 start_position 4 finish_position 20 score 0 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Daniel Ricciardo
+HSET race_results:5:5 race_id 5 driver_id 5 start_position 6 finish_position 5 score 10 was_race_record "true"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Daniel Ricciardo
+HSET race_results:6:5 race_id 6 driver_id 5 start_position 1 finish_position 1 score 25 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Daniel Ricciardo
+HSET race_results:7:5 race_id 7 driver_id 5 start_position 6 finish_position 4 score 12 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Daniel Ricciardo
+HSET race_results:8:5 race_id 8 driver_id 5 start_position 5 finish_position 4 score 12 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Daniel Ricciardo
+HSET race_results:9:5 race_id 9 driver_id 5 start_position 7 finish_position 20 score 0 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Daniel Ricciardo
+HSET race_results:10:5 race_id 10 driver_id 5 start_position 6 finish_position 5 score 10 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Daniel Ricciardo
+HSET race_results:11:5 race_id 11 driver_id 5 start_position 19 finish_position 20 score 0 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Daniel Ricciardo
+HSET race_results:12:5 race_id 12 driver_id 5 start_position 12 finish_position 4 score 12 was_race_record "true"
+
+-- 13. Belgian Grand Prix (Spa), Daniel Ricciardo
+HSET race_results:13:5 race_id 13 driver_id 5 start_position 8 finish_position 20 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Daniel Ricciardo
+HSET race_results:14:5 race_id 14 driver_id 5 start_position 19 finish_position 20 score 0 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Daniel Ricciardo
+HSET race_results:15:5 race_id 15 driver_id 5 start_position 6 finish_position 6 score 8 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Daniel Ricciardo
+HSET race_results:16:5 race_id 16 driver_id 5 start_position 18 finish_position 6 score 8 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Daniel Ricciardo
+HSET race_results:17:5 race_id 17 driver_id 5 start_position 15 finish_position 4 score 12 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Daniel Ricciardo
+HSET race_results:18:5 race_id 18 driver_id 5 start_position 4 finish_position 20 score 0 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Daniel Ricciardo
+HSET race_results:19:5 race_id 19 driver_id 5 start_position 1 finish_position 20 score 0 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Daniel Ricciardo
+HSET race_results:20:5 race_id 20 driver_id 5 start_position 11 finish_position 4 score 12 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Daniel Ricciardo
+HSET race_results:21:5 race_id 21 driver_id 5 start_position 5 finish_position 4 score 12 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Sergey Sirotkin
+HSET race_results:1:15 race_id 1 driver_id 15 start_position 19 finish_position 20 score 0 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Sergey Sirotkin
+HSET race_results:2:15 race_id 2 driver_id 15 start_position 18 finish_position 15 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Sergey Sirotkin
+HSET race_results:3:15 race_id 3 driver_id 15 start_position 16 finish_position 15 score 0 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Sergey Sirotkin
+HSET race_results:4:15 race_id 4 driver_id 15 start_position 11 finish_position 20 score 0 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Sergey Sirotkin
+HSET race_results:5:15 race_id 5 driver_id 15 start_position 19 finish_position 14 score 0 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Sergey Sirotkin
+HSET race_results:6:15 race_id 6 driver_id 15 start_position 13 finish_position 16 score 0 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Sergey Sirotkin
+HSET race_results:7:15 race_id 7 driver_id 15 start_position 17 finish_position 17 score 0 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Sergey Sirotkin
+HSET race_results:8:15 race_id 8 driver_id 15 start_position 18 finish_position 15 score 0 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Sergey Sirotkin
+HSET race_results:9:15 race_id 9 driver_id 15 start_position 16 finish_position 13 score 0 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Sergey Sirotkin
+HSET race_results:10:15 race_id 10 driver_id 15 start_position 18 finish_position 14 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Sergey Sirotkin
+HSET race_results:11:15 race_id 11 driver_id 15 start_position 12 finish_position 20 score 0 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Sergey Sirotkin
+HSET race_results:12:15 race_id 12 driver_id 15 start_position 19 finish_position 16 score 0 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Sergey Sirotkin
+HSET race_results:13:15 race_id 13 driver_id 15 start_position 15 finish_position 12 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Sergey Sirotkin
+HSET race_results:14:15 race_id 14 driver_id 15 start_position 12 finish_position 10 score 1 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Sergey Sirotkin
+HSET race_results:15:15 race_id 15 driver_id 15 start_position 19 finish_position 19 score 0 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Sergey Sirotkin
+HSET race_results:16:15 race_id 16 driver_id 15 start_position 13 finish_position 18 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Sergey Sirotkin
+HSET race_results:17:15 race_id 17 driver_id 15 start_position 17 finish_position 16 score 0 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Sergey Sirotkin
+HSET race_results:18:15 race_id 18 driver_id 15 start_position 14 finish_position 13 score 0 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Sergey Sirotkin
+HSET race_results:19:15 race_id 19 driver_id 15 start_position 19 finish_position 13 score 0 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Sergey Sirotkin
+HSET race_results:20:15 race_id 20 driver_id 15 start_position 14 finish_position 16 score 0 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Sergey Sirotkin
+HSET race_results:21:15 race_id 21 driver_id 15 start_position 19 finish_position 15 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Lance Stroll
+HSET race_results:1:16 race_id 1 driver_id 16 start_position 13 finish_position 14 score 0 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Lance Stroll
+HSET race_results:2:16 race_id 2 driver_id 16 start_position 20 finish_position 14 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Lance Stroll
+HSET race_results:3:16 race_id 3 driver_id 16 start_position 18 finish_position 14 score 0 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Lance Stroll
+HSET race_results:4:16 race_id 4 driver_id 16 start_position 10 finish_position 8 score 4 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Lance Stroll
+HSET race_results:5:16 race_id 5 driver_id 16 start_position 18 finish_position 11 score 0 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Lance Stroll
+HSET race_results:6:16 race_id 6 driver_id 16 start_position 17 finish_position 17 score 0 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Lance Stroll
+HSET race_results:7:16 race_id 7 driver_id 16 start_position 16 finish_position 20 score 0 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Lance Stroll
+HSET race_results:8:16 race_id 8 driver_id 16 start_position 19 finish_position 17 score 0 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Lance Stroll
+HSET race_results:9:16 race_id 9 driver_id 16 start_position 13 finish_position 14 score 0 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Lance Stroll
+HSET race_results:10:16 race_id 10 driver_id 16 start_position 19 finish_position 12 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Lance Stroll
+HSET race_results:11:16 race_id 11 driver_id 16 start_position 17 finish_position 20 score 0 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Lance Stroll
+HSET race_results:12:16 race_id 12 driver_id 16 start_position 20 finish_position 17 score 0 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Lance Stroll
+HSET race_results:13:16 race_id 13 driver_id 16 start_position 16 finish_position 13 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Lance Stroll
+HSET race_results:14:16 race_id 14 driver_id 16 start_position 10 finish_position 9 score 2 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Lance Stroll
+HSET race_results:15:16 race_id 15 driver_id 16 start_position 20 finish_position 14 score 0 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Lance Stroll
+HSET race_results:16:16 race_id 16 driver_id 16 start_position 14 finish_position 15 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Lance Stroll
+HSET race_results:17:16 race_id 17 driver_id 16 start_position 14 finish_position 17 score 0 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Lance Stroll
+HSET race_results:18:16 race_id 18 driver_id 16 start_position 15 finish_position 14 score 0 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Lance Stroll
+HSET race_results:19:16 race_id 19 driver_id 16 start_position 17 finish_position 12 score 0 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Lance Stroll
+HSET race_results:20:16 race_id 20 driver_id 16 start_position 19 finish_position 18 score 0 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Lance Stroll
+HSET race_results:21:16 race_id 21 driver_id 16 start_position 20 finish_position 13 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Nico Hülkenberg
+HSET race_results:1:7 race_id 1 driver_id 7 start_position 7 finish_position 7 score 6 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Nico Hülkenberg
+HSET race_results:2:7 race_id 2 driver_id 7 start_position 7 finish_position 6 score 8 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Nico Hülkenberg
+HSET race_results:3:7 race_id 3 driver_id 7 start_position 7 finish_position 6 score 8 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Nico Hülkenberg
+HSET race_results:4:7 race_id 4 driver_id 7 start_position 14 finish_position 20 score 0 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Nico Hülkenberg
+HSET race_results:5:7 race_id 5 driver_id 7 start_position 15 finish_position 20 score 0 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Nico Hülkenberg
+HSET race_results:6:7 race_id 6 driver_id 7 start_position 11 finish_position 8 score 4 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Nico Hülkenberg
+HSET race_results:7:7 race_id 7 driver_id 7 start_position 7 finish_position 7 score 6 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Nico Hülkenberg
+HSET race_results:8:7 race_id 8 driver_id 7 start_position 12 finish_position 9 score 2 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Nico Hülkenberg
+HSET race_results:9:7 race_id 9 driver_id 7 start_position 10 finish_position 20 score 0 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Nico Hülkenberg
+HSET race_results:10:7 race_id 10 driver_id 7 start_position 11 finish_position 6 score 8 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Nico Hülkenberg
+HSET race_results:11:7 race_id 11 driver_id 7 start_position 7 finish_position 5 score 10 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Nico Hülkenberg
+HSET race_results:12:7 race_id 12 driver_id 7 start_position 13 finish_position 12 score 0 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Nico Hülkenberg
+HSET race_results:13:7 race_id 13 driver_id 7 start_position 18 finish_position 20 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Nico Hülkenberg
+HSET race_results:14:7 race_id 14 driver_id 7 start_position 20 finish_position 13 score 0 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Nico Hülkenberg
+HSET race_results:15:7 race_id 15 driver_id 7 start_position 10 finish_position 10 score 1 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Nico Hülkenberg
+HSET race_results:16:7 race_id 16 driver_id 7 start_position 12 finish_position 12 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Nico Hülkenberg
+HSET race_results:17:7 race_id 17 driver_id 7 start_position 16 finish_position 20 score 0 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Nico Hülkenberg
+HSET race_results:18:7 race_id 18 driver_id 7 start_position 7 finish_position 6 score 8 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Nico Hülkenberg
+HSET race_results:19:7 race_id 19 driver_id 7 start_position 7 finish_position 6 score 8 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Nico Hülkenberg
+HSET race_results:20:7 race_id 20 driver_id 7 start_position 13 finish_position 20 score 0 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Nico Hülkenberg
+HSET race_results:21:7 race_id 21 driver_id 7 start_position 10 finish_position 20 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Carlos Sainz Jr.
+HSET race_results:1:8 race_id 1 driver_id 8 start_position 9 finish_position 10 score 1 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Carlos Sainz Jr.
+HSET race_results:2:8 race_id 2 driver_id 8 start_position 10 finish_position 11 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Carlos Sainz Jr.
+HSET race_results:3:8 race_id 3 driver_id 8 start_position 9 finish_position 9 score 2 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Carlos Sainz Jr.
+HSET race_results:4:8 race_id 4 driver_id 8 start_position 9 finish_position 5 score 10 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Carlos Sainz Jr.
+HSET race_results:5:8 race_id 5 driver_id 8 start_position 9 finish_position 7 score 6 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Carlos Sainz Jr.
+HSET race_results:6:8 race_id 6 driver_id 8 start_position 8 finish_position 10 score 1 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Carlos Sainz Jr.
+HSET race_results:7:8 race_id 7 driver_id 8 start_position 9 finish_position 8 score 4 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Carlos Sainz Jr.
+HSET race_results:8:8 race_id 8 driver_id 8 start_position 7 finish_position 8 score 4 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Carlos Sainz Jr.
+HSET race_results:9:8 race_id 9 driver_id 8 start_position 9 finish_position 12 score 0 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Carlos Sainz Jr.
+HSET race_results:10:8 race_id 10 driver_id 8 start_position 16 finish_position 20 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Carlos Sainz Jr.
+HSET race_results:11:8 race_id 11 driver_id 8 start_position 8 finish_position 12 score 0 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Carlos Sainz Jr.
+HSET race_results:12:8 race_id 12 driver_id 8 start_position 5 finish_position 9 score 2 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Carlos Sainz Jr.
+HSET race_results:13:8 race_id 13 driver_id 8 start_position 19 finish_position 11 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Carlos Sainz Jr.
+HSET race_results:14:8 race_id 14 driver_id 8 start_position 7 finish_position 8 score 4 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Carlos Sainz Jr.
+HSET race_results:15:8 race_id 15 driver_id 8 start_position 12 finish_position 8 score 4 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Carlos Sainz Jr.
+HSET race_results:16:8 race_id 16 driver_id 8 start_position 11 finish_position 17 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Carlos Sainz Jr.
+HSET race_results:17:8 race_id 17 driver_id 8 start_position 13 finish_position 10 score 1 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Carlos Sainz Jr.
+HSET race_results:18:8 race_id 18 driver_id 8 start_position 11 finish_position 7 score 6 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Carlos Sainz Jr.
+HSET race_results:19:8 race_id 19 driver_id 8 start_position 8 finish_position 20 score 0 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Carlos Sainz Jr.
+HSET race_results:20:8 race_id 20 driver_id 8 start_position 15 finish_position 12 score 0 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Carlos Sainz Jr.
+HSET race_results:21:8 race_id 21 driver_id 8 start_position 11 finish_position 6 score 8 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Pierre Gasly
+HSET race_results:1:11 race_id 1 driver_id 11 start_position 20 finish_position 20 score 0 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Pierre Gasly
+HSET race_results:2:11 race_id 2 driver_id 11 start_position 5 finish_position 4 score 12 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Pierre Gasly
+HSET race_results:3:11 race_id 3 driver_id 11 start_position 17 finish_position 18 score 0 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Pierre Gasly
+HSET race_results:4:11 race_id 4 driver_id 11 start_position 17 finish_position 12 score 0 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Pierre Gasly
+HSET race_results:5:11 race_id 5 driver_id 11 start_position 12 finish_position 20 score 0 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Pierre Gasly
+HSET race_results:6:11 race_id 6 driver_id 11 start_position 10 finish_position 7 score 6 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Pierre Gasly
+HSET race_results:7:11 race_id 7 driver_id 11 start_position 19 finish_position 11 score 0 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Pierre Gasly
+HSET race_results:8:11 race_id 8 driver_id 11 start_position 14 finish_position 20 score 0 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Pierre Gasly
+HSET race_results:9:11 race_id 9 driver_id 11 start_position 12 finish_position 11 score 0 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Pierre Gasly
+HSET race_results:10:11 race_id 10 driver_id 11 start_position 14 finish_position 13 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Pierre Gasly
+HSET race_results:11:11 race_id 11 driver_id 11 start_position 20 finish_position 14 score 0 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Pierre Gasly
+HSET race_results:12:11 race_id 12 driver_id 11 start_position 6 finish_position 6 score 8 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Pierre Gasly
+HSET race_results:13:11 race_id 13 driver_id 11 start_position 10 finish_position 9 score 2 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Pierre Gasly
+HSET race_results:14:11 race_id 14 driver_id 11 start_position 9 finish_position 14 score 0 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Pierre Gasly
+HSET race_results:15:11 race_id 15 driver_id 11 start_position 15 finish_position 13 score 0 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Pierre Gasly
+HSET race_results:16:11 race_id 16 driver_id 11 start_position 17 finish_position 20 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Pierre Gasly
+HSET race_results:17:11 race_id 17 driver_id 11 start_position 7 finish_position 11 score 0 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Pierre Gasly
+HSET race_results:18:11 race_id 18 driver_id 11 start_position 19 finish_position 12 score 0 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Pierre Gasly
+HSET race_results:19:11 race_id 19 driver_id 11 start_position 20 finish_position 10 score 1 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Pierre Gasly
+HSET race_results:20:11 race_id 20 driver_id 11 start_position 9 finish_position 13 score 0 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Pierre Gasly
+HSET race_results:21:11 race_id 21 driver_id 11 start_position 17 finish_position 20 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- Australian Grand Prix (Melbourne), Brendon Hartley
+HSET race_results:1:12 race_id 1 driver_id 12 start_position 16 finish_position 15 score 0 was_race_record "false"
+
+-- Bahrain Grand Prix (Sakhir), Brendon Hartley
+HSET race_results:2:12 race_id 2 driver_id 12 start_position 11 finish_position 17 score 0 was_race_record "false"
+
+-- Chinese Grand Prix (Shanghai), Brendon Hartley
+HSET race_results:3:12 race_id 3 driver_id 12 start_position 15 finish_position 20 score 0 was_race_record "false"
+
+-- Azerbaijan Grand Prix (Baku), Brendon Hartley
+HSET race_results:4:12 race_id 4 driver_id 12 start_position 19 finish_position 10 score 1 was_race_record "false"
+
+-- Spanish Grand Prix (Barcelona), Brendon Hartley
+HSET race_results:5:12 race_id 5 driver_id 12 start_position 20 finish_position 12 score 0 was_race_record "false"
+
+-- Monaco Grand Prix (Monte Carlo), Brendon Hartley
+HSET race_results:6:12 race_id 6 driver_id 12 start_position 15 finish_position 19 score 0 was_race_record "false"
+
+-- Canadian Grand Prix (Montreal), Brendon Hartley
+HSET race_results:7:12 race_id 7 driver_id 12 start_position 12 finish_position 20 score 0 was_race_record "false"
+
+-- French Grand Prix (Le Castellet), Brendon Hartley
+HSET race_results:8:12 race_id 8 driver_id 12 start_position 20 finish_position 14 score 0 was_race_record "false"
+
+-- Austrian Grand Prix (Spielberg), Brendon Hartley
+HSET race_results:9:12 race_id 9 driver_id 12 start_position 19 finish_position 20 score 0 was_race_record "false"
+
+-- British Grand Prix (Silverstone), Brendon Hartley
+HSET race_results:10:12 race_id 10 driver_id 12 start_position 20 finish_position 20 score 0 was_race_record "false"
+
+-- German Grand Prix (Hockenheim), Brendon Hartley
+HSET race_results:11:12 race_id 11 driver_id 12 start_position 16 finish_position 10 score 1 was_race_record "false"
+
+-- Hungarian Grand Prix (Budapest), Brendon Hartley
+HSET race_results:12:12 race_id 12 driver_id 12 start_position 8 finish_position 11 score 0 was_race_record "false"
+
+-- Belgian Grand Prix (Spa), Brendon Hartley
+HSET race_results:13:12 race_id 13 driver_id 12 start_position 11 finish_position 14 score 0 was_race_record "false"
+
+-- Italian Grand Prix (Monza), Brendon Hartley
+HSET race_results:14:12 race_id 14 driver_id 12 start_position 16 finish_position 20 score 0 was_race_record "false"
+
+-- Singapore Grand Prix (Singapore), Brendon Hartley
+HSET race_results:15:12 race_id 15 driver_id 12 start_position 17 finish_position 17 score 0 was_race_record "false"
+
+-- Russian Grand Prix (Sochi), Brendon Hartley
+HSET race_results:16:12 race_id 16 driver_id 12 start_position 20 finish_position 20 score 0 was_race_record "false"
+
+-- Japanese Grand Prix (Suzuka), Brendon Hartley
+HSET race_results:17:12 race_id 17 driver_id 12 start_position 6 finish_position 13 score 0 was_race_record "false"
+
+-- United States Grand Prix (Austin), Brendon Hartley
+HSET race_results:18:12 race_id 18 driver_id 12 start_position 20 finish_position 9 score 2 was_race_record "false"
+
+-- Mexican Grand Prix (Mexico City), Brendon Hartley
+HSET race_results:19:12 race_id 19 driver_id 12 start_position 14 finish_position 14 score 0 was_race_record "false"
+
+-- Brazilian Grand Prix (São Paulo), Brendon Hartley
+HSET race_results:20:12 race_id 20 driver_id 12 start_position 16 finish_position 11 score 0 was_race_record "false"
+
+-- Abu Dhabi Grand Prix (Abu Dhabi), Brendon Hartley
+HSET race_results:21:12 race_id 21 driver_id 12 start_position 16 finish_position 12 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- Australian Grand Prix (Melbourne), Esteban Ocon
+HSET race_results:1:17 race_id 1 driver_id 17 start_position 14 finish_position 12 score 0 was_race_record "false"
+
+-- Bahrain Grand Prix (Sakhir), Esteban Ocon
+HSET race_results:2:17 race_id 2 driver_id 17 start_position 8 finish_position 10 score 1 was_race_record "false"
+
+-- Chinese Grand Prix (Shanghai), Esteban Ocon
+HSET race_results:3:17 race_id 3 driver_id 17 start_position 12 finish_position 11 score 0 was_race_record "false"
+
+-- Azerbaijan Grand Prix (Baku), Esteban Ocon
+HSET race_results:4:17 race_id 4 driver_id 17 start_position 7 finish_position 20 score 0 was_race_record "false"
+
+-- Spanish Grand Prix (Barcelona), Esteban Ocon
+HSET race_results:5:17 race_id 5 driver_id 17 start_position 13 finish_position 20 score 0 was_race_record "false"
+
+-- Monaco Grand Prix (Monte Carlo), Esteban Ocon
+HSET race_results:6:17 race_id 6 driver_id 17 start_position 6 finish_position 6 score 8 was_race_record "false"
+
+-- Canadian Grand Prix (Montreal), Esteban Ocon
+HSET race_results:7:17 race_id 7 driver_id 17 start_position 8 finish_position 9 score 2 was_race_record "false"
+
+-- French Grand Prix (Le Castellet), Esteban Ocon
+HSET race_results:8:17 race_id 8 driver_id 17 start_position 11 finish_position 20 score 0 was_race_record "false"
+
+-- Austrian Grand Prix (Spielberg), Esteban Ocon
+HSET race_results:9:17 race_id 9 driver_id 17 start_position 11 finish_position 6 score 8 was_race_record "false"
+
+-- British Grand Prix (Silverstone), Esteban Ocon
+HSET race_results:10:17 race_id 10 driver_id 17 start_position 10 finish_position 7 score 6 was_race_record "false"
+
+-- German Grand Prix (Hockenheim), Esteban Ocon
+HSET race_results:11:17 race_id 11 driver_id 17 start_position 15 finish_position 8 score 4 was_race_record "false"
+
+-- Hungarian Grand Prix (Budapest), Esteban Ocon
+HSET race_results:12:17 race_id 12 driver_id 17 start_position 17 finish_position 13 score 0 was_race_record "false"
+
+-- Belgian Grand Prix (Spa), Esteban Ocon
+HSET race_results:13:17 race_id 13 driver_id 17 start_position 3 finish_position 6 score 8 was_race_record "false"
+
+-- Italian Grand Prix (Monza), Esteban Ocon
+HSET race_results:14:17 race_id 14 driver_id 17 start_position 8 finish_position 6 score 8 was_race_record "false"
+
+-- Singapore Grand Prix (Singapore), Esteban Ocon
+HSET race_results:15:17 race_id 15 driver_id 17 start_position 9 finish_position 20 score 0 was_race_record "false"
+
+-- Russian Grand Prix (Sochi), Esteban Ocon
+HSET race_results:16:17 race_id 16 driver_id 17 start_position 6 finish_position 9 score 2 was_race_record "false"
+
+-- Japanese Grand Prix (Suzuka), Esteban Ocon
+HSET race_results:17:17 race_id 17 driver_id 17 start_position 11 finish_position 9 score 2 was_race_record "false"
+
+-- United States Grand Prix (Austin), Esteban Ocon
+HSET race_results:18:17 race_id 18 driver_id 17 start_position 6 finish_position 20 score 0 was_race_record "false"
+
+-- Mexican Grand Prix (Mexico City), Esteban Ocon
+HSET race_results:19:17 race_id 19 driver_id 17 start_position 11 finish_position 11 score 0 was_race_record "false"
+
+-- Brazilian Grand Prix (São Paulo), Esteban Ocon
+HSET race_results:20:17 race_id 20 driver_id 17 start_position 18 finish_position 14 score 0 was_race_record "false"
+
+-- Abu Dhabi Grand Prix (Abu Dhabi), Esteban Ocon
+HSET race_results:21:17 race_id 21 driver_id 17 start_position 9 finish_position 20 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Sergio Pérez
+HSET race_results:1:18 race_id 1 driver_id 18 start_position 12 finish_position 11 score 0 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Sergio Pérez
+HSET race_results:2:18 race_id 2 driver_id 18 start_position 12 finish_position 16 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Sergio Pérez
+HSET race_results:3:18 race_id 3 driver_id 18 start_position 8 finish_position 12 score 0 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Sergio Pérez
+HSET race_results:4:18 race_id 4 driver_id 18 start_position 8 finish_position 3 score 15 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Sergio Pérez
+HSET race_results:5:18 race_id 5 driver_id 18 start_position 15 finish_position 9 score 2 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Sergio Pérez
+HSET race_results:6:18 race_id 6 driver_id 18 start_position 9 finish_position 12 score 0 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Sergio Pérez
+HSET race_results:7:18 race_id 7 driver_id 18 start_position 10 finish_position 14 score 0 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Sergio Pérez
+HSET race_results:8:18 race_id 8 driver_id 18 start_position 13 finish_position 20 score 0 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Sergio Pérez
+HSET race_results:9:18 race_id 9 driver_id 18 start_position 15 finish_position 7 score 6 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Sergio Pérez
+HSET race_results:10:18 race_id 10 driver_id 18 start_position 12 finish_position 10 score 1 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Sergio Pérez
+HSET race_results:11:18 race_id 11 driver_id 18 start_position 10 finish_position 7 score 6 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Sergio Pérez
+HSET race_results:12:18 race_id 12 driver_id 18 start_position 18 finish_position 14 score 0 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Sergio Pérez
+HSET race_results:13:18 race_id 13 driver_id 18 start_position 4 finish_position 5 score 10 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Sergio Pérez
+HSET race_results:14:18 race_id 14 driver_id 18 start_position 14 finish_position 7 score 6 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Sergio Pérez
+HSET race_results:15:18 race_id 15 driver_id 18 start_position 7 finish_position 16 score 0 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Sergio Pérez
+HSET race_results:16:18 race_id 16 driver_id 18 start_position 8 finish_position 10 score 1 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Sergio Pérez
+HSET race_results:17:18 race_id 17 driver_id 18 start_position 9 finish_position 7 score 6 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Sergio Pérez
+HSET race_results:18:18 race_id 18 driver_id 18 start_position 10 finish_position 8 score 4 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Sergio Pérez
+HSET race_results:19:18 race_id 19 driver_id 18 start_position 13 finish_position 20 score 0 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Sergio Pérez
+HSET race_results:20:18 race_id 20 driver_id 18 start_position 12 finish_position 10 score 1 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Sergio Pérez
+HSET race_results:21:18 race_id 21 driver_id 18 start_position 14 finish_position 8 score 4 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Fernando Alonso
+HSET race_results:1:14 race_id 1 driver_id 14 start_position 10 finish_position 5 score 10 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Fernando Alonso
+HSET race_results:2:14 race_id 2 driver_id 14 start_position 13 finish_position 7 score 6 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Fernando Alonso
+HSET race_results:3:14 race_id 3 driver_id 14 start_position 13 finish_position 7 score 6 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Fernando Alonso
+HSET race_results:4:14 race_id 4 driver_id 14 start_position 12 finish_position 7 score 6 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Fernando Alonso
+HSET race_results:5:14 race_id 5 driver_id 14 start_position 8 finish_position 8 score 4 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Fernando Alonso
+HSET race_results:6:14 race_id 6 driver_id 14 start_position 7 finish_position 20 score 0 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Fernando Alonso
+HSET race_results:7:14 race_id 7 driver_id 14 start_position 14 finish_position 20 score 0 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Fernando Alonso
+HSET race_results:8:14 race_id 8 driver_id 14 start_position 16 finish_position 16 score 0 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Fernando Alonso
+HSET race_results:9:14 race_id 9 driver_id 14 start_position 20 finish_position 8 score 4 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Fernando Alonso
+HSET race_results:10:14 race_id 10 driver_id 14 start_position 13 finish_position 8 score 4 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Fernando Alonso
+HSET race_results:11:14 race_id 11 driver_id 14 start_position 11 finish_position 16 score 0 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Fernando Alonso
+HSET race_results:12:14 race_id 12 driver_id 14 start_position 11 finish_position 8 score 4 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Fernando Alonso
+HSET race_results:13:14 race_id 13 driver_id 14 start_position 14 finish_position 20 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Fernando Alonso
+HSET race_results:14:14 race_id 14 driver_id 14 start_position 13 finish_position 20 score 0 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Fernando Alonso
+HSET race_results:15:14 race_id 15 driver_id 14 start_position 11 finish_position 7 score 6 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Fernando Alonso
+HSET race_results:16:14 race_id 16 driver_id 14 start_position 16 finish_position 14 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Fernando Alonso
+HSET race_results:17:14 race_id 17 driver_id 14 start_position 18 finish_position 14 score 0 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Fernando Alonso
+HSET race_results:18:14 race_id 18 driver_id 14 start_position 13 finish_position 20 score 0 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Fernando Alonso
+HSET race_results:19:14 race_id 19 driver_id 14 start_position 12 finish_position 20 score 0 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Fernando Alonso
+HSET race_results:20:14 race_id 20 driver_id 14 start_position 17 finish_position 17 score 0 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Fernando Alonso
+HSET race_results:21:14 race_id 21 driver_id 14 start_position 15 finish_position 11 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Stoffel Vandoorne
+HSET race_results:1:13 race_id 1 driver_id 13 start_position 11 finish_position 9 score 2 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Stoffel Vandoorne
+HSET race_results:2:13 race_id 2 driver_id 13 start_position 14 finish_position 8 score 4 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Stoffel Vandoorne
+HSET race_results:3:13 race_id 3 driver_id 13 start_position 14 finish_position 13 score 0 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Stoffel Vandoorne
+HSET race_results:4:13 race_id 4 driver_id 13 start_position 16 finish_position 9 score 2 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Stoffel Vandoorne
+HSET race_results:5:13 race_id 5 driver_id 13 start_position 11 finish_position 20 score 0 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Stoffel Vandoorne
+HSET race_results:6:13 race_id 6 driver_id 13 start_position 12 finish_position 14 score 0 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Stoffel Vandoorne
+HSET race_results:7:13 race_id 7 driver_id 13 start_position 15 finish_position 16 score 0 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Stoffel Vandoorne
+HSET race_results:8:13 race_id 8 driver_id 13 start_position 17 finish_position 12 score 0 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Stoffel Vandoorne
+HSET race_results:9:13 race_id 9 driver_id 13 start_position 14 finish_position 15 score 0 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Stoffel Vandoorne
+HSET race_results:10:13 race_id 10 driver_id 13 start_position 17 finish_position 11 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Stoffel Vandoorne
+HSET race_results:11:13 race_id 11 driver_id 13 start_position 18 finish_position 13 score 0 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Stoffel Vandoorne
+HSET race_results:12:13 race_id 12 driver_id 13 start_position 15 finish_position 20 score 0 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Stoffel Vandoorne
+HSET race_results:13:13 race_id 13 driver_id 13 start_position 20 finish_position 15 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Stoffel Vandoorne
+HSET race_results:14:13 race_id 14 driver_id 13 start_position 17 finish_position 12 score 0 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Stoffel Vandoorne
+HSET race_results:15:13 race_id 15 driver_id 13 start_position 18 finish_position 12 score 0 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Stoffel Vandoorne
+HSET race_results:16:13 race_id 16 driver_id 13 start_position 15 finish_position 16 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Stoffel Vandoorne
+HSET race_results:17:13 race_id 17 driver_id 13 start_position 19 finish_position 15 score 0 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Stoffel Vandoorne
+HSET race_results:18:13 race_id 18 driver_id 13 start_position 17 finish_position 11 score 0 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Stoffel Vandoorne
+HSET race_results:19:13 race_id 19 driver_id 13 start_position 15 finish_position 8 score 4 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Stoffel Vandoorne
+HSET race_results:20:13 race_id 20 driver_id 13 start_position 20 finish_position 15 score 0 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Stoffel Vandoorne
+HSET race_results:21:13 race_id 21 driver_id 13 start_position 18 finish_position 14 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Charles Leclerc
+HSET race_results:1:19 race_id 1 driver_id 19 start_position 18 finish_position 13 score 0 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Charles Leclerc
+HSET race_results:2:19 race_id 2 driver_id 19 start_position 19 finish_position 12 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Charles Leclerc
+HSET race_results:3:19 race_id 3 driver_id 19 start_position 19 finish_position 19 score 0 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Charles Leclerc
+HSET race_results:4:19 race_id 4 driver_id 19 start_position 13 finish_position 6 score 8 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Charles Leclerc
+HSET race_results:5:19 race_id 5 driver_id 19 start_position 14 finish_position 10 score 1 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Charles Leclerc
+HSET race_results:6:19 race_id 6 driver_id 19 start_position 14 finish_position 18 score 0 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Charles Leclerc
+HSET race_results:7:19 race_id 7 driver_id 19 start_position 13 finish_position 10 score 1 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Charles Leclerc
+HSET race_results:8:19 race_id 8 driver_id 19 start_position 8 finish_position 10 score 1 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Charles Leclerc
+HSET race_results:9:19 race_id 9 driver_id 19 start_position 17 finish_position 9 score 2 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Charles Leclerc
+HSET race_results:10:19 race_id 10 driver_id 19 start_position 9 finish_position 20 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Charles Leclerc
+HSET race_results:11:19 race_id 11 driver_id 19 start_position 9 finish_position 15 score 0 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Charles Leclerc
+HSET race_results:12:19 race_id 12 driver_id 19 start_position 16 finish_position 20 score 0 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Charles Leclerc
+HSET race_results:13:19 race_id 13 driver_id 19 start_position 12 finish_position 20 score 0 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Charles Leclerc
+HSET race_results:14:19 race_id 14 driver_id 19 start_position 15 finish_position 11 score 0 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Charles Leclerc
+HSET race_results:15:19 race_id 15 driver_id 19 start_position 13 finish_position 9 score 2 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Charles Leclerc
+HSET race_results:16:19 race_id 16 driver_id 19 start_position 7 finish_position 7 score 6 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Charles Leclerc
+HSET race_results:17:19 race_id 17 driver_id 19 start_position 10 finish_position 20 score 0 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Charles Leclerc
+HSET race_results:18:19 race_id 18 driver_id 19 start_position 9 finish_position 20 score 0 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Charles Leclerc
+HSET race_results:19:19 race_id 19 driver_id 19 start_position 9 finish_position 7 score 6 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Charles Leclerc
+HSET race_results:20:19 race_id 20 driver_id 19 start_position 7 finish_position 7 score 6 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Charles Leclerc
+HSET race_results:21:19 race_id 21 driver_id 19 start_position 8 finish_position 7 score 6 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Marcus Ericsson
+HSET race_results:1:20 race_id 1 driver_id 20 start_position 17 finish_position 20 score 0 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Marcus Ericsson
+HSET race_results:2:20 race_id 2 driver_id 20 start_position 17 finish_position 9 score 2 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Marcus Ericsson
+HSET race_results:3:20 race_id 3 driver_id 20 start_position 20 finish_position 16 score 0 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Marcus Ericsson
+HSET race_results:4:20 race_id 4 driver_id 20 start_position 18 finish_position 11 score 0 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Marcus Ericsson
+HSET race_results:5:20 race_id 5 driver_id 20 start_position 17 finish_position 13 score 0 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Marcus Ericsson
+HSET race_results:6:20 race_id 6 driver_id 20 start_position 16 finish_position 11 score 0 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Marcus Ericsson
+HSET race_results:7:20 race_id 7 driver_id 20 start_position 18 finish_position 15 score 0 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Marcus Ericsson
+HSET race_results:8:20 race_id 8 driver_id 20 start_position 15 finish_position 13 score 0 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Marcus Ericsson
+HSET race_results:9:20 race_id 9 driver_id 20 start_position 18 finish_position 10 score 1 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Marcus Ericsson
+HSET race_results:10:20 race_id 10 driver_id 20 start_position 15 finish_position 20 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Marcus Ericsson
+HSET race_results:11:20 race_id 11 driver_id 20 start_position 13 finish_position 9 score 2 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Marcus Ericsson
+HSET race_results:12:20 race_id 12 driver_id 20 start_position 14 finish_position 15 score 0 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Marcus Ericsson
+HSET race_results:13:20 race_id 13 driver_id 20 start_position 13 finish_position 10 score 1 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Marcus Ericsson
+HSET race_results:14:20 race_id 14 driver_id 20 start_position 18 finish_position 15 score 0 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Marcus Ericsson
+HSET race_results:15:20 race_id 15 driver_id 20 start_position 14 finish_position 11 score 0 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Marcus Ericsson
+HSET race_results:16:20 race_id 16 driver_id 20 start_position 10 finish_position 13 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Marcus Ericsson
+HSET race_results:17:20 race_id 17 driver_id 20 start_position 20 finish_position 12 score 0 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Marcus Ericsson
+HSET race_results:18:20 race_id 18 driver_id 20 start_position 16 finish_position 10 score 1 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Marcus Ericsson
+HSET race_results:19:20 race_id 19 driver_id 20 start_position 10 finish_position 9 score 2 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Marcus Ericsson
+HSET race_results:20:20 race_id 20 driver_id 20 start_position 6 finish_position 20 score 0 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Marcus Ericsson
+HSET race_results:21:20 race_id 21 driver_id 20 start_position 12 finish_position 20 score 0 was_race_record "false"
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Albert Park, Kevin Magnussen
+HSET race_results:1:9 race_id 1 driver_id 9 start_position 5 finish_position 20 score 0 was_race_record “false”
+
+-- 2. Bahrain International Circuit, Kevin Magnussen
+HSET race_results:2:9 race_id 2 driver_id 9 start_position 6 finish_position 5 score 10 was_race_record “false”
+
+-- 3. Shanghai International Circuit, Kevin Magnussen
+HSET race_results:3:9 race_id 3 driver_id 9 start_position 11 finish_position 10 score 1 was_race_record “false”
+
+-- 4. Baku City Circuit, Kevin Magnussen
+HSET race_results:4:9 race_id 4 driver_id 9 start_position 15 finish_position 13 score 0 was_race_record “false”
+
+-- 5. Circuit de Barcelona-Catalunya, Kevin Magnussen
+HSET race_results:5:9 race_id 5 driver_id 9 start_position 7 finish_position 6 score 8 was_race_record “false”
+
+-- 6. Circuit de Monaco, Kevin Magnussen
+HSET race_results:6:9 race_id 6 driver_id 9 start_position 19 finish_position 13 score 0 was_race_record “false”
+
+-- 7. Circuit Gilles-Villeneuve, Kevin Magnussen
+HSET race_results:7:9 race_id 7 driver_id 9 start_position 11 finish_position 13 score 0 was_race_record “false”
+
+-- 8. Circuit Paul Ricard, Kevin Magnussen
+HSET race_results:8:9 race_id 8 driver_id 9 start_position 9 finish_position 6 score 8 was_race_record “false”
+
+-- 9. Red Bull Ring, Kevin Magnussen
+HSET race_results:9:9 race_id 9 driver_id 9 start_position 8 finish_position 5 score 10 was_race_record “false”
+
+-- 10. Silverstone Circuit, Kevin Magnussen
+HSET race_results:10:9 race_id 10 driver_id 9 start_position 7 finish_position 9 score 2 was_race_record “false”
+
+-- 11. Hockenheimring, Kevin Magnussen
+HSET race_results:11:9 race_id 11 driver_id 9 start_position 5 finish_position 11 score 0 was_race_record “false”
+
+-- 12. Hungaroring, Kevin Magnussen
+HSET race_results:12:9 race_id 12 driver_id 9 start_position 9 finish_position 7 score 6 was_race_record “false”
+
+-- 13. Circuit de Spa-Francorchamps, Kevin Magnussen
+HSET race_results:13:9 race_id 13 driver_id 9 start_position 9 finish_position 8 score 4 was_race_record “false”
+
+-- 14. Autodromo Nazionale Monza, Kevin Magnussen
+HSET race_results:14:9 race_id 14 driver_id 9 start_position 11 finish_position 16 score 0 was_race_record “false”
+
+-- 15. Marina Bay Street Circuit, Kevin Magnussen
+HSET race_results:15:9 race_id 15 driver_id 9 start_position 16 finish_position 18 score 0 was_race_record “true”
+
+-- 16. Sochi Autodrom, Kevin Magnussen
+HSET race_results:16:9 race_id 16 driver_id 9 start_position 5 finish_position 8 score 4 was_race_record “false”
+
+-- 17. Suzuka International Racing Course, Kevin Magnussen
+HSET race_results:17:9 race_id 17 driver_id 9 start_position 12 finish_position 20 score 0 was_race_record “false”
+
+-- 18. Circuit of the Americas, Kevin Magnussen
+HSET race_results:18:9 race_id 18 driver_id 9 start_position 12 finish_position 20 score 0 was_race_record “false”
+
+-- 19. Autódromo Hermanos Rodríguez, Kevin Magnussen
+HSET race_results:19:9 race_id 19 driver_id 9 start_position 16 finish_position 15 score 0 was_race_record “false”
+
+-- 20. Interlagos Circuit, Kevin Magnussen
+HSET race_results:20:9 race_id 20 driver_id 9 start_position 10 finish_position 9 score 2 was_race_record “false”
+
+-- 21. Yas Marina Circuit, Kevin Magnussen
+HSET race_results:21:9 race_id 21 driver_id 9 start_position 13 finish_position 10 score 1 was_race_record “false”
+
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Australian Grand Prix (Melbourne), Romain Grosjean
+HSET race_results:1:10 race_id 1 driver_id 10 start_position 6 finish_position 20 score 0 was_race_record "false"
+
+-- 2. Bahrain Grand Prix (Sakhir), Romain Grosjean
+HSET race_results:2:10 race_id 2 driver_id 10 start_position 16 finish_position 13 score 0 was_race_record "false"
+
+-- 3. Chinese Grand Prix (Shanghai), Romain Grosjean
+HSET race_results:3:10 race_id 3 driver_id 10 start_position 10 finish_position 17 score 0 was_race_record "false"
+
+-- 4. Azerbaijan Grand Prix (Baku), Romain Grosjean
+HSET race_results:4:10 race_id 4 driver_id 10 start_position 20 finish_position 20 score 0 was_race_record "false"
+
+-- 5. Spanish Grand Prix (Barcelona), Romain Grosjean
+HSET race_results:5:10 race_id 5 driver_id 10 start_position 10 finish_position 20 score 0 was_race_record "false"
+
+-- 6. Monaco Grand Prix (Monte Carlo), Romain Grosjean
+HSET race_results:6:10 race_id 6 driver_id 10 start_position 18 finish_position 15 score 0 was_race_record "false"
+
+-- 7. Canadian Grand Prix (Montreal), Romain Grosjean
+HSET race_results:7:10 race_id 7 driver_id 10 start_position 20 finish_position 12 score 0 was_race_record "false"
+
+-- 8. French Grand Prix (Le Castellet), Romain Grosjean
+HSET race_results:8:10 race_id 8 driver_id 10 start_position 10 finish_position 11 score 0 was_race_record "false"
+
+-- 9. Austrian Grand Prix (Spielberg), Romain Grosjean
+HSET race_results:9:10 race_id 9 driver_id 10 start_position 5 finish_position 4 score 12 was_race_record "false"
+
+-- 10. British Grand Prix (Silverstone), Romain Grosjean
+HSET race_results:10:10 race_id 10 driver_id 10 start_position 8 finish_position 20 score 0 was_race_record "false"
+
+-- 11. German Grand Prix (Hockenheim), Romain Grosjean
+HSET race_results:11:10 race_id 11 driver_id 10 start_position 6 finish_position 6 score 8 was_race_record "false"
+
+-- 12. Hungarian Grand Prix (Budapest), Romain Grosjean
+HSET race_results:12:10 race_id 12 driver_id 10 start_position 10 finish_position 10 score 1 was_race_record "false"
+
+-- 13. Belgian Grand Prix (Spa), Romain Grosjean
+HSET race_results:13:10 race_id 13 driver_id 10 start_position 5 finish_position 7 score 6 was_race_record "false"
+
+-- 14. Italian Grand Prix (Monza), Romain Grosjean
+HSET race_results:14:10 race_id 14 driver_id 10 start_position 6 finish_position 20 score 0 was_race_record "false"
+
+-- 15. Singapore Grand Prix (Singapore), Romain Grosjean
+HSET race_results:15:10 race_id 15 driver_id 10 start_position 8 finish_position 15 score 0 was_race_record "false"
+
+-- 16. Russian Grand Prix (Sochi), Romain Grosjean
+HSET race_results:16:10 race_id 16 driver_id 10 start_position 9 finish_position 11 score 0 was_race_record "false"
+
+-- 17. Japanese Grand Prix (Suzuka), Romain Grosjean
+HSET race_results:17:10 race_id 17 driver_id 10 start_position 5 finish_position 8 score 4 was_race_record "false"
+
+-- 18. United States Grand Prix (Austin), Romain Grosjean
+HSET race_results:18:10 race_id 18 driver_id 10 start_position 8 finish_position 20 score 0 was_race_record "false"
+
+-- 19. Mexican Grand Prix (Mexico City), Romain Grosjean
+HSET race_results:19:10 race_id 19 driver_id 10 start_position 18 finish_position 16 score 0 was_race_record "false"
+
+-- 20. Brazilian Grand Prix (São Paulo), Romain Grosjean
+HSET race_results:20:10 race_id 20 driver_id 10 start_position 8 finish_position 8 score 4 was_race_record "false"
+
+-- 21. Abu Dhabi Grand Prix (Abu Dhabi), Romain Grosjean
+HSET race_results:21:10 race_id 21 driver_id 10 start_position 7 finish_position 9 score 2 was_race_record "false"

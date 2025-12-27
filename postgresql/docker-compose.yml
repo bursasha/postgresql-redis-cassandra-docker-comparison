@@ -1,0 +1,33 @@
+# ----------------------------------------------------------
+# Docker Compose – Standalone PostgreSQL database instance.
+# ----------------------------------------------------------
+
+
+# --------------------- Named volumes ----------------------
+volumes:
+
+  # ----------------- PostgreSQL Volume --------------------
+  postgresql-db-data:
+    name: postgresql-db-data                      # Optional explicit name for the volume on host
+
+
+# ------------------- Service definitions ------------------
+services:
+
+  # -------------------- PostgreSQL DB ---------------------
+  postgresql:
+    image: postgres:18-alpine                     # Lightweight Postgres 18 on Alpine
+    container_name: postgresql-db                 # Fixed container name (easier logs)
+    restart: unless-stopped                       # Auto-restart unless manually stopped
+    environment:                                  # Environment variables passed to the container
+      - POSTGRES_USER=${POSTGRESQL_USERNAME}            # DB super-user name
+      - POSTGRES_PASSWORD=${POSTGRESQL_PASSWORD}        # DB super-user password
+      - POSTGRES_DB=${POSTGRESQL_DATABASE}              # Default database to create on first start
+    ports:                                        # Port mappings from host to container
+      - ${POSTGRESQL_PORT}:5432                         # Host POSTGRESQL_PORT → container 5432 (Postgres default)
+    volumes:                                      # Volumes configuration
+      - postgresql-db-data:/var/lib/postgresql        # Main PostgreSQL data directory (PGDATA) stored in a named volume
+      - ../data:/${POSTGRESQL_DATABASE}/data            # Host project data directory mounted into DB container
+      - ./procedures:/${POSTGRESQL_DATABASE}/procedures # Host procedures directory mounted into DB container
+      - ./queries:/${POSTGRESQL_DATABASE}/queries       # Host queries directory mounted into DB container
+      - ./scripts:/${POSTGRESQL_DATABASE}/scripts       # Host scripts directory mounted into DB container

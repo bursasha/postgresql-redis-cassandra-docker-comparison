@@ -1,0 +1,21 @@
+------------------------------------------------------------------------------------------------------------------------
+-- Redis drop script – Delete All Keyspaces (Formula 1 2018 DB)
+
+-- Description:
+--     This script removes all Redis keys that belong to the Formula 1 2018 dataset.
+--     It deletes all keyspaces used by the project:
+--         - drivers:*
+--         - teams:*
+--         - cars:*
+--         - races:*
+--         - race_results:*
+
+-- WARNING:
+--     FLUSHALL removes every key in the current Redis instance.
+
+-- Workflow:
+--     1. Execute FLUSHALL to remove all keys from Redis.
+--     2. There is no confirmation — the operation is immediate.
+------------------------------------------------------------------------------------------------------------------------
+
+FLUSHALL

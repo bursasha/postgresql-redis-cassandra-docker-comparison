@@ -1,0 +1,35 @@
+# ----------------------------------------------------------
+# Docker Compose – Standalone Cassandra database instance.
+# ----------------------------------------------------------
+
+
+# --------------------- Named volumes ----------------------
+volumes:
+
+  # ------------------ Cassandra Volume --------------------
+  cassandra-db-data:
+    name: cassandra-db-data                      # Optional explicit name for the volume on host
+
+
+# ------------------- Service definitions ------------------
+services:
+
+  # --------------------- Cassandra DB ---------------------
+  cassandra:
+    image: cassandra:5-jammy                     # Official Cassandra 5 on Ubuntu Jammy
+    container_name: cassandra-db                 # Fixed container name (easier logs)
+    restart: unless-stopped                      # Auto-restart unless manually stopped
+    environment:                                 # Environment variables for Cassandra
+      - CASSANDRA_CLUSTER_NAME=${CASSANDRA_CLUSTER}    # Logical cluster name
+      - CASSANDRA_NUM_TOKENS=16                        # Number of tokens per node (default 16/256)
+      - CASSANDRA_AUTO_BOOTSTRAP=false                 # Safe for single-node development setup
+      - CASSANDRA_START_RPC=false                      # RPC deprecated, keep disabled
+      - CASSANDRA_LISTEN_ADDRESS=cassandra-db          # Listen address (node's IP/hostname inside Docker network)
+      - CASSANDRA_BROADCAST_ADDRESS=cassandra-db       # Broadcast address (hostname of container)
+    ports:                                       # Port mappings from host to container
+      - ${CASSANDRA_PORT}:9042                         # Host CASSANDRA_PORT → container 9042 (CQL native transport)
+    volumes:                                     # Volumes configuration
+      - cassandra-db-data:/var/lib/cassandra           # Main Cassandra data directory stored in a named volume
+      - ../data:/${CASSANDRA_KEYSPACE}/data            # Host project data directory mounted into the container
+      - ./queries:/${CASSANDRA_KEYSPACE}/queries       # Host queries directory mounted into DB container
+      - ./scripts:/${CASSANDRA_KEYSPACE}/scripts       # Host scripts directory mounted into DB container

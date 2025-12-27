@@ -1,0 +1,114 @@
+------------------------------------------------------------------------------------------------------------------------
+-- Redis data create script – "Drivers" (Formula 1 2018 DB).
+
+-- Description:
+--     This script initializes the "Drivers" dataset in Redis using Hashes.
+--     Each driver is stored as a separate Redis Hash under a key: drivers:<id>,
+--     where <id> is the driver identifier (1–20), matching the relational Drivers.id column.
+
+-- Key design:
+--     - Key pattern:
+--         - drivers:<id>.
+
+--     - Hash fields per driver:
+--         - name – full driver name.
+--         - birthdate – driver’s date of birth (ISO format YYYY-MM-DD).
+--         - height_cm – driver's height in centimeters.
+--         - weight_kg – driver's weight in kilograms.
+--         - nationality_country – country of nationality.
+--         - nationality_city – city of nationality.
+--         - team_id – foreign key reference to "Teams" dataset (teams:<team_id>).
+--         - championships – number of World Championships won.
+
+-- Workflow:
+--     1. For each driver id from 1 to 20:
+--         - Create / update the Hash key drivers:<id>.
+--         - Set all logical fields using HSET.
+--     2. Re-running the script is safe (HSET overwrites individual fields).
+
+-- Usage:
+--     - To inspect a driver:
+--           HGETALL drivers:1
+--     - To list all driver keys:
+--           KEYS drivers:*
+------------------------------------------------------------------------------------------------------------------------
+
+-- 1. Lewis Hamilton
+HSET drivers:1 name "Lewis Hamilton" birthdate "1985-01-07" height_cm 174 weight_kg 68
+HSET drivers:1 nationality_country "United Kingdom" nationality_city "Stevenage" team_id 1 championships 4
+
+-- 2. Sebastian Vettel
+HSET drivers:2 name "Sebastian Vettel" birthdate "1987-07-03" height_cm 176 weight_kg 64
+HSET drivers:2 nationality_country "Germany" nationality_city "Heppenheim" team_id 2 championships 4
+
+-- 3. Kimi Räikkönen
+HSET drivers:3 name "Kimi Räikkönen" birthdate "1979-10-17" height_cm 175 weight_kg 70
+HSET drivers:3 nationality_country "Finland" nationality_city "Espoo" team_id 2 championships 1
+
+-- 4. Valtteri Bottas
+HSET drivers:4 name "Valtteri Bottas" birthdate "1989-08-28" height_cm 173 weight_kg 70
+HSET drivers:4 nationality_country "Finland" nationality_city "Nastola" team_id 1 championships 0
+
+-- 5. Daniel Ricciardo
+HSET drivers:5 name "Daniel Ricciardo" birthdate "1989-07-01" height_cm 178 weight_kg 66
+HSET drivers:5 nationality_country "Australia" nationality_city "Perth" team_id 3 championships 0
+
+-- 6. Max Verstappen
+HSET drivers:6 name "Max Verstappen" birthdate "1997-09-30" height_cm 180 weight_kg 67
+HSET drivers:6 nationality_country "Netherlands" nationality_city "Hasselt" team_id 3 championships 0
+
+-- 7. Nico Hülkenberg
+HSET drivers:7 name "Nico Hülkenberg" birthdate "1987-08-19" height_cm 184 weight_kg 74
+HSET drivers:7 nationality_country "Germany" nationality_city "Emmerich am Rhein" team_id 5 championships 0
+
+-- 8. Carlos Sainz Jr.
+HSET drivers:8 name "Carlos Sainz Jr." birthdate "1994-09-01" height_cm 178 weight_kg 72
+HSET drivers:8 nationality_country "Spain" nationality_city "Madrid" team_id 5 championships 0
+
+-- 9. Kevin Magnussen
+HSET drivers:9 name "Kevin Magnussen" birthdate "1992-10-05" height_cm 182 weight_kg 68
+HSET drivers:9 nationality_country "Denmark" nationality_city "Roskilde" team_id 10 championships 0
+
+-- 10. Romain Grosjean
+HSET drivers:10 name "Romain Grosjean" birthdate "1986-04-17" height_cm 180 weight_kg 71
+HSET drivers:10 nationality_country "France" nationality_city "Geneva" team_id 10 championships 0
+
+-- 11. Pierre Gasly
+HSET drivers:11 name "Pierre Gasly" birthdate "1996-02-07" height_cm 177 weight_kg 68
+HSET drivers:11 nationality_country "France" nationality_city "Rouen" team_id 6 championships 0
+
+-- 12. Brendon Hartley
+HSET drivers:12 name "Brendon Hartley" birthdate "1989-11-10" height_cm 184 weight_kg 73
+HSET drivers:12 nationality_country "New Zealand" nationality_city "Palmerston North" team_id 6 championships 0
+
+-- 13. Stoffel Vandoorne
+HSET drivers:13 name "Stoffel Vandoorne" birthdate "1992-03-26" height_cm 186 weight_kg 72
+HSET drivers:13 nationality_country "Belgium" nationality_city "Kortrijk" team_id 8 championships 0
+
+-- 14. Fernando Alonso
+HSET drivers:14 name "Fernando Alonso" birthdate "1981-07-29" height_cm 171 weight_kg 68
+HSET drivers:14 nationality_country "Spain" nationality_city "Oviedo" team_id 8 championships 2
+
+-- 15. Sergey Sirotkin
+HSET drivers:15 name "Sergey Sirotkin" birthdate "1995-08-27" height_cm 183 weight_kg 66
+HSET drivers:15 nationality_country "Russia" nationality_city "Moscow" team_id 4 championships 0
+
+-- 16. Lance Stroll
+HSET drivers:16 name "Lance Stroll" birthdate "1998-10-29" height_cm 185 weight_kg 70
+HSET drivers:16 nationality_country "Canada" nationality_city "Montreal" team_id 4 championships 0
+
+-- 17. Esteban Ocon
+HSET drivers:17 name "Esteban Ocon" birthdate "1996-09-17" height_cm 186 weight_kg 70
+HSET drivers:17 nationality_country "France" nationality_city "Evreux" team_id 7 championships 0
+
+-- 18. Sergio Pérez
+HSET drivers:18 name "Sergio Pérez" birthdate "1990-01-26" height_cm 176 weight_kg 63
+HSET drivers:18 nationality_country "Mexico" nationality_city "Guadalajara" team_id 7 championships 0
+
+-- 19. Charles Leclerc
+HSET drivers:19 name "Charles Leclerc" birthdate "1997-10-16" height_cm 180 weight_kg 68
+HSET drivers:19 nationality_country "Monaco" nationality_city "Monte Carlo" team_id 9 championships 0
+
+-- 20. Marcus Ericsson
+HSET drivers:20 name "Marcus Ericsson" birthdate "1990-09-02" height_cm 180 weight_kg 70
+HSET drivers:20 nationality_country "Sweden" nationality_city "Kumla" team_id 9 championships 0

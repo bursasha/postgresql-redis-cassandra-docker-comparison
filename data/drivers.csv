@@ -1,0 +1,21 @@
+name,birthdate,height_cm,weight_kg,nationality_country,nationality_city,team,championships
+Lewis Hamilton,1985-01-07,174,68,United Kingdom,Stevenage,Mercedes-AMG Petronas F1 Team,4
+Sebastian Vettel,1987-07-03,176,64,Germany,Heppenheim,Scuderia Ferrari,4
+Kimi Räikkönen,1979-10-17,175,70,Finland,Espoo,Scuderia Ferrari,1
+Valtteri Bottas,1989-08-28,173,70,Finland,Nastola,Mercedes-AMG Petronas F1 Team,0
+Daniel Ricciardo,1989-07-01,178,66,Australia,Perth,Aston Martin Red Bull Racing,0
+Max Verstappen,1997-09-30,180,67,Netherlands,Hasselt,Aston Martin Red Bull Racing,0
+Nico Hülkenberg,1987-08-19,184,74,Germany,Emmerich am Rhein,Renault Sport F1 Team,0
+Carlos Sainz Jr.,1994-09-01,178,72,Spain,Madrid,Renault Sport F1 Team,0
+Kevin Magnussen,1992-10-05,182,68,Denmark,Roskilde,Haas F1 Team,0
+Romain Grosjean,1986-04-17,180,71,France,Geneva,Haas F1 Team,0
+Pierre Gasly,1996-02-07,177,68,France,Rouen,Scuderia Toro Rosso,0
+Brendon Hartley,1989-11-10,184,73,New Zealand,Palmerston North,Scuderia Toro Rosso,0
+Stoffel Vandoorne,1992-03-26,186,72,Belgium,Kortrijk,McLaren F1 Team,0
+Fernando Alonso,1981-07-29,171,68,Spain,Oviedo,McLaren F1 Team,2
+Sergey Sirotkin,1995-08-27,183,66,Russia,Moscow,Williams Martini Racing,0
+Lance Stroll,1998-10-29,185,70,Canada,Montreal,Williams Martini Racing,0
+Esteban Ocon,1996-09-17,186,70,France,Evreux,Sahara Force India F1 Team,0
+Sergio Pérez,1990-01-26,176,63,Mexico,Guadalajara,Sahara Force India F1 Team,0
+Charles Leclerc,1997-10-16,180,68,Monaco,Monte Carlo,Alfa Romeo Sauber F1 Team,0
+Marcus Ericsson,1990-09-02,180,70,Sweden,Kumla,Alfa Romeo Sauber F1 Team,0

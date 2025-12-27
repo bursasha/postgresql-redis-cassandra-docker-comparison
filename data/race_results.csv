@@ -1,0 +1,421 @@
+track,driver,start_position,finish_position,score,was_race_record
+Albert Park,Lewis Hamilton,1,2,18,false
+Bahrain International Circuit,Lewis Hamilton,9,3,15,false
+Shanghai International Circuit,Lewis Hamilton,4,4,12,false
+Baku City Circuit,Lewis Hamilton,2,1,25,false
+Circuit de Barcelona-Catalunya,Lewis Hamilton,1,1,25,false
+Circuit de Monaco,Lewis Hamilton,3,3,15,false
+Circuit Gilles-Villeneuve,Lewis Hamilton,4,5,10,false
+Circuit Paul Ricard,Lewis Hamilton,1,1,25,false
+Red Bull Ring,Lewis Hamilton,2,20,0,false
+Silverstone Circuit,Lewis Hamilton,1,2,18,false
+Hockenheimring,Lewis Hamilton,14,1,25,true
+Hungaroring,Lewis Hamilton,1,1,25,false
+Circuit de Spa-Francorchamps,Lewis Hamilton,1,2,18,false
+Autodromo Nazionale Monza,Lewis Hamilton,3,1,25,true
+Marina Bay Street Circuit,Lewis Hamilton,1,1,25,false
+Sochi Autodrom,Lewis Hamilton,2,1,25,false
+Suzuka International Racing Course,Lewis Hamilton,1,1,25,false
+Circuit of the Americas,Lewis Hamilton,1,3,15,true
+Autódromo Hermanos Rodríguez,Lewis Hamilton,3,4,12,false
+Interlagos Circuit,Lewis Hamilton,1,1,25,false
+Yas Marina Circuit,Lewis Hamilton,1,1,25,false
+Albert Park,Valtteri Bottas,15,8,4,false
+Bahrain International Circuit,Valtteri Bottas,3,2,18,true
+Shanghai International Circuit,Valtteri Bottas,3,2,18,false
+Baku City Circuit,Valtteri Bottas,3,14,0,true
+Circuit de Barcelona-Catalunya,Valtteri Bottas,2,2,18,false
+Circuit de Monaco,Valtteri Bottas,5,5,10,false
+Circuit Gilles-Villeneuve,Valtteri Bottas,2,2,18,false
+Circuit Paul Ricard,Valtteri Bottas,2,7,6,true
+Red Bull Ring,Valtteri Bottas,1,20,0,false
+Silverstone Circuit,Valtteri Bottas,4,4,12,false
+Hockenheimring,Valtteri Bottas,2,2,18,false
+Hungaroring,Valtteri Bottas,2,5,10,false
+Circuit de Spa-Francorchamps,Valtteri Bottas,17,4,12,true
+Autodromo Nazionale Monza,Valtteri Bottas,4,3,15,false
+Marina Bay Street Circuit,Valtteri Bottas,4,4,12,false
+Sochi Autodrom,Valtteri Bottas,1,2,18,true
+Suzuka International Racing Course,Valtteri Bottas,2,2,18,false
+Circuit of the Americas,Valtteri Bottas,3,5,10,false
+Autódromo Hermanos Rodríguez,Valtteri Bottas,5,5,10,true
+Interlagos Circuit,Valtteri Bottas,3,5,10,true
+Yas Marina Circuit,Valtteri Bottas,2,5,10,false
+Albert Park,Sebastian Vettel,3,1,25,false
+Bahrain International Circuit,Sebastian Vettel,1,1,25,false
+Shanghai International Circuit,Sebastian Vettel,1,8,4,false
+Baku City Circuit,Sebastian Vettel,1,4,12,false
+Circuit de Barcelona-Catalunya,Sebastian Vettel,3,4,12,false
+Circuit de Monaco,Sebastian Vettel,2,2,18,false
+Circuit Gilles-Villeneuve,Sebastian Vettel,1,1,25,false
+Circuit Paul Ricard,Sebastian Vettel,3,5,10,false
+Red Bull Ring,Sebastian Vettel,6,3,15,false
+Silverstone Circuit,Sebastian Vettel,2,1,25,true
+Hockenheimring,Sebastian Vettel,1,20,0,false
+Hungaroring,Sebastian Vettel,4,2,18,false
+Circuit de Spa-Francorchamps,Sebastian Vettel,2,1,25,false
+Autodromo Nazionale Monza,Sebastian Vettel,2,4,12,false
+Marina Bay Street Circuit,Sebastian Vettel,3,3,15,false
+Sochi Autodrom,Sebastian Vettel,3,3,15,false
+Suzuka International Racing Course,Sebastian Vettel,8,6,8,true
+Circuit of the Americas,Sebastian Vettel,5,4,12,false
+Autódromo Hermanos Rodríguez,Sebastian Vettel,4,2,18,false
+Interlagos Circuit,Sebastian Vettel,2,6,8,false
+Yas Marina Circuit,Sebastian Vettel,3,2,18,true
+Albert Park,Kimi Räikkönen,2,3,15,false
+Bahrain International Circuit,Kimi Räikkönen,2,20,0,false
+Shanghai International Circuit,Kimi Räikkönen,2,3,15,false
+Baku City Circuit,Kimi Räikkönen,6,2,18,false
+Circuit de Barcelona-Catalunya,Kimi Räikkönen,4,20,0,false
+Circuit de Monaco,Kimi Räikkönen,4,4,12,false
+Circuit Gilles-Villeneuve,Kimi Räikkönen,5,6,8,false
+Circuit Paul Ricard,Kimi Räikkönen,6,3,15,false
+Red Bull Ring,Kimi Räikkönen,3,2,18,true
+Silverstone Circuit,Kimi Räikkönen,3,3,15,false
+Hockenheimring,Kimi Räikkönen,3,3,15,false
+Hungaroring,Kimi Räikkönen,3,3,15,false
+Circuit de Spa-Francorchamps,Kimi Räikkönen,6,20,0,false
+Autodromo Nazionale Monza,Kimi Räikkönen,1,2,18,false
+Marina Bay Street Circuit,Kimi Räikkönen,5,5,10,false
+Sochi Autodrom,Kimi Räikkönen,4,4,12,false
+Suzuka International Racing Course,Kimi Räikkönen,4,5,10,false
+Circuit of the Americas,Kimi Räikkönen,2,1,25,false
+Autódromo Hermanos Rodríguez,Kimi Räikkönen,6,3,15,false
+Interlagos Circuit,Kimi Räikkönen,4,3,15,false
+Yas Marina Circuit,Kimi Räikkönen,4,20,0,false
+Albert Park,Max Verstappen,4,6,8,false
+Bahrain International Circuit,Max Verstappen,15,20,0,false
+Shanghai International Circuit,Max Verstappen,5,5,10,false
+Baku City Circuit,Max Verstappen,5,20,0,false
+Circuit de Barcelona-Catalunya,Max Verstappen,5,3,15,false
+Circuit de Monaco,Max Verstappen,20,9,2,true
+Circuit Gilles-Villeneuve,Max Verstappen,3,3,15,true
+Circuit Paul Ricard,Max Verstappen,4,2,18,false
+Red Bull Ring,Max Verstappen,4,1,25,false
+Silverstone Circuit,Max Verstappen,5,15,0,false
+Hockenheimring,Max Verstappen,4,4,12,false
+Hungaroring,Max Verstappen,7,20,0,false
+Circuit de Spa-Francorchamps,Max Verstappen,7,3,15,false
+Autodromo Nazionale Monza,Max Verstappen,5,5,10,false
+Marina Bay Street Circuit,Max Verstappen,2,2,18,false
+Sochi Autodrom,Max Verstappen,19,5,10,false
+Suzuka International Racing Course,Max Verstappen,3,3,15,false
+Circuit of the Americas,Max Verstappen,18,2,18,false
+Autódromo Hermanos Rodríguez,Max Verstappen,2,1,25,false
+Interlagos Circuit,Max Verstappen,5,2,18,false
+Yas Marina Circuit,Max Verstappen,6,3,15,false
+Albert Park,Daniel Ricciardo,8,4,12,true
+Bahrain International Circuit,Daniel Ricciardo,4,20,0,false
+Shanghai International Circuit,Daniel Ricciardo,6,1,25,true
+Baku City Circuit,Daniel Ricciardo,4,20,0,false
+Circuit de Barcelona-Catalunya,Daniel Ricciardo,6,5,10,true
+Circuit de Monaco,Daniel Ricciardo,1,1,25,false
+Circuit Gilles-Villeneuve,Daniel Ricciardo,6,4,12,false
+Circuit Paul Ricard,Daniel Ricciardo,5,4,12,false
+Red Bull Ring,Daniel Ricciardo,7,20,0,false
+Silverstone Circuit,Daniel Ricciardo,6,5,10,false
+Hockenheimring,Daniel Ricciardo,19,20,0,false
+Hungaroring,Daniel Ricciardo,12,4,12,true
+Circuit de Spa-Francorchamps,Daniel Ricciardo,8,20,0,false
+Autodromo Nazionale Monza,Daniel Ricciardo,19,20,0,false
+Marina Bay Street Circuit,Daniel Ricciardo,6,6,8,false
+Sochi Autodrom,Daniel Ricciardo,18,6,8,false
+Suzuka International Racing Course,Daniel Ricciardo,15,4,12,false
+Circuit of the Americas,Daniel Ricciardo,4,20,0,false
+Autódromo Hermanos Rodríguez,Daniel Ricciardo,1,20,0,false
+Interlagos Circuit,Daniel Ricciardo,11,4,12,false
+Yas Marina Circuit,Daniel Ricciardo,5,4,12,false
+Albert Park,Sergey Sirotkin,19,20,0,false
+Bahrain International Circuit,Sergey Sirotkin,18,15,0,false
+Shanghai International Circuit,Sergey Sirotkin,16,15,0,false
+Baku City Circuit,Sergey Sirotkin,11,20,0,false
+Circuit de Barcelona-Catalunya,Sergey Sirotkin,19,14,0,false
+Circuit de Monaco,Sergey Sirotkin,13,16,0,false
+Circuit Gilles-Villeneuve,Sergey Sirotkin,17,17,0,false
+Circuit Paul Ricard,Sergey Sirotkin,18,15,0,false
+Red Bull Ring,Sergey Sirotkin,16,13,0,false
+Silverstone Circuit,Sergey Sirotkin,18,14,0,false
+Hockenheimring,Sergey Sirotkin,12,20,0,false
+Hungaroring,Sergey Sirotkin,19,16,0,false
+Circuit de Spa-Francorchamps,Sergey Sirotkin,15,12,0,false
+Autodromo Nazionale Monza,Sergey Sirotkin,12,10,1,false
+Marina Bay Street Circuit,Sergey Sirotkin,19,19,0,false
+Sochi Autodrom,Sergey Sirotkin,13,18,0,false
+Suzuka International Racing Course,Sergey Sirotkin,17,16,0,false
+Circuit of the Americas,Sergey Sirotkin,14,13,0,false
+Autódromo Hermanos Rodríguez,Sergey Sirotkin,19,13,0,false
+Interlagos Circuit,Sergey Sirotkin,14,16,0,false
+Yas Marina Circuit,Sergey Sirotkin,19,15,0,false
+Albert Park,Lance Stroll,13,14,0,false
+Bahrain International Circuit,Lance Stroll,20,14,0,false
+Shanghai International Circuit,Lance Stroll,18,14,0,false
+Baku City Circuit,Lance Stroll,10,8,4,false
+Circuit de Barcelona-Catalunya,Lance Stroll,18,11,0,false
+Circuit de Monaco,Lance Stroll,17,17,0,false
+Circuit Gilles-Villeneuve,Lance Stroll,16,20,0,false
+Circuit Paul Ricard,Lance Stroll,19,17,0,false
+Red Bull Ring,Lance Stroll,13,14,0,false
+Silverstone Circuit,Lance Stroll,19,12,0,false
+Hockenheimring,Lance Stroll,17,20,0,false
+Hungaroring,Lance Stroll,20,17,0,false
+Circuit de Spa-Francorchamps,Lance Stroll,16,13,0,false
+Autodromo Nazionale Monza,Lance Stroll,10,9,2,false
+Marina Bay Street Circuit,Lance Stroll,20,14,0,false
+Sochi Autodrom,Lance Stroll,14,15,0,false
+Suzuka International Racing Course,Lance Stroll,14,17,0,false
+Circuit of the Americas,Lance Stroll,15,14,0,false
+Autódromo Hermanos Rodríguez,Lance Stroll,17,12,0,false
+Interlagos Circuit,Lance Stroll,19,18,0,false
+Yas Marina Circuit,Lance Stroll,20,13,0,false
+Albert Park,Nico Hülkenberg,7,7,6,false
+Bahrain International Circuit,Nico Hülkenberg,7,6,8,false
+Shanghai International Circuit,Nico Hülkenberg,7,6,8,false
+Baku City Circuit,Nico Hülkenberg,14,20,0,false
+Circuit de Barcelona-Catalunya,Nico Hülkenberg,15,20,0,false
+Circuit de Monaco,Nico Hülkenberg,11,8,4,false
+Circuit Gilles-Villeneuve,Nico Hülkenberg,7,7,6,false
+Circuit Paul Ricard,Nico Hülkenberg,12,9,2,false
+Red Bull Ring,Nico Hülkenberg,10,20,0,false
+Silverstone Circuit,Nico Hülkenberg,11,6,8,false
+Hockenheimring,Nico Hülkenberg,7,5,10,false
+Hungaroring,Nico Hülkenberg,13,12,0,false
+Circuit de Spa-Francorchamps,Nico Hülkenberg,18,20,0,false
+Autodromo Nazionale Monza,Nico Hülkenberg,20,13,0,false
+Marina Bay Street Circuit,Nico Hülkenberg,10,10,1,false
+Sochi Autodrom,Nico Hülkenberg,12,12,0,false
+Suzuka International Racing Course,Nico Hülkenberg,16,20,0,false
+Circuit of the Americas,Nico Hülkenberg,7,6,8,false
+Autódromo Hermanos Rodríguez,Nico Hülkenberg,7,6,8,false
+Interlagos Circuit,Nico Hülkenberg,13,20,0,false
+Yas Marina Circuit,Nico Hülkenberg,10,20,0,false
+Albert Park,Carlos Sainz Jr.,9,10,1,false
+Bahrain International Circuit,Carlos Sainz Jr.,10,11,0,false
+Shanghai International Circuit,Carlos Sainz Jr.,9,9,2,false
+Baku City Circuit,Carlos Sainz Jr.,9,5,10,false
+Circuit de Barcelona-Catalunya,Carlos Sainz Jr.,9,7,6,false
+Circuit de Monaco,Carlos Sainz Jr.,8,10,1,false
+Circuit Gilles-Villeneuve,Carlos Sainz Jr.,9,8,4,false
+Circuit Paul Ricard,Carlos Sainz Jr.,7,8,4,false
+Red Bull Ring,Carlos Sainz Jr.,9,12,0,false
+Silverstone Circuit,Carlos Sainz Jr.,16,20,0,false
+Hockenheimring,Carlos Sainz Jr.,8,12,0,false
+Hungaroring,Carlos Sainz Jr.,5,9,2,false
+Circuit de Spa-Francorchamps,Carlos Sainz Jr.,19,11,0,false
+Autodromo Nazionale Monza,Carlos Sainz Jr.,7,8,4,false
+Marina Bay Street Circuit,Carlos Sainz Jr.,12,8,4,false
+Sochi Autodrom,Carlos Sainz Jr.,11,17,0,false
+Suzuka International Racing Course,Carlos Sainz Jr.,13,10,1,false
+Circuit of the Americas,Carlos Sainz Jr.,11,7,6,false
+Autódromo Hermanos Rodríguez,Carlos Sainz Jr.,8,20,0,false
+Interlagos Circuit,Carlos Sainz Jr.,15,12,0,false
+Yas Marina Circuit,Carlos Sainz Jr.,11,6,8,false
+Albert Park,Pierre Gasly,20,20,0,false
+Bahrain International Circuit,Pierre Gasly,5,4,12,false
+Shanghai International Circuit,Pierre Gasly,17,18,0,false
+Baku City Circuit,Pierre Gasly,17,12,0,false
+Circuit de Barcelona-Catalunya,Pierre Gasly,12,20,0,false
+Circuit de Monaco,Pierre Gasly,10,7,6,false
+Circuit Gilles-Villeneuve,Pierre Gasly,19,11,0,false
+Circuit Paul Ricard,Pierre Gasly,14,20,0,false
+Red Bull Ring,Pierre Gasly,12,11,0,false
+Silverstone Circuit,Pierre Gasly,14,13,0,false
+Hockenheimring,Pierre Gasly,20,14,0,false
+Hungaroring,Pierre Gasly,6,6,8,false
+Circuit de Spa-Francorchamps,Pierre Gasly,10,9,2,false
+Autodromo Nazionale Monza,Pierre Gasly,9,14,0,false
+Marina Bay Street Circuit,Pierre Gasly,15,13,0,false
+Sochi Autodrom,Pierre Gasly,17,20,0,false
+Suzuka International Racing Course,Pierre Gasly,7,11,0,false
+Circuit of the Americas,Pierre Gasly,19,12,0,false
+Autódromo Hermanos Rodríguez,Pierre Gasly,20,10,1,false
+Interlagos Circuit,Pierre Gasly,9,13,0,false
+Yas Marina Circuit,Pierre Gasly,17,20,0,false
+Albert Park,Brendon Hartley,16,15,0,false
+Bahrain International Circuit,Brendon Hartley,11,17,0,false
+Shanghai International Circuit,Brendon Hartley,15,20,0,false
+Baku City Circuit,Brendon Hartley,19,10,1,false
+Circuit de Barcelona-Catalunya,Brendon Hartley,20,12,0,false
+Circuit de Monaco,Brendon Hartley,15,19,0,false
+Circuit Gilles-Villeneuve,Brendon Hartley,12,20,0,false
+Circuit Paul Ricard,Brendon Hartley,20,14,0,false
+Red Bull Ring,Brendon Hartley,19,20,0,false
+Silverstone Circuit,Brendon Hartley,20,20,0,false
+Hockenheimring,Brendon Hartley,16,10,1,false
+Hungaroring,Brendon Hartley,8,11,0,false
+Circuit de Spa-Francorchamps,Brendon Hartley,11,14,0,false
+Autodromo Nazionale Monza,Brendon Hartley,16,20,0,false
+Marina Bay Street Circuit,Brendon Hartley,17,17,0,false
+Sochi Autodrom,Brendon Hartley,20,20,0,false
+Suzuka International Racing Course,Brendon Hartley,6,13,0,false
+Circuit of the Americas,Brendon Hartley,20,9,2,false
+Autódromo Hermanos Rodríguez,Brendon Hartley,14,14,0,false
+Interlagos Circuit,Brendon Hartley,16,11,0,false
+Yas Marina Circuit,Brendon Hartley,16,12,0,false
+Albert Park,Esteban Ocon,14,12,0,false
+Bahrain International Circuit,Esteban Ocon,8,10,1,false
+Shanghai International Circuit,Esteban Ocon,12,11,0,false
+Baku City Circuit,Esteban Ocon,7,20,0,false
+Circuit de Barcelona-Catalunya,Esteban Ocon,13,20,0,false
+Circuit de Monaco,Esteban Ocon,6,6,8,false
+Circuit Gilles-Villeneuve,Esteban Ocon,8,9,2,false
+Circuit Paul Ricard,Esteban Ocon,11,20,0,false
+Red Bull Ring,Esteban Ocon,11,6,8,false
+Silverstone Circuit,Esteban Ocon,10,7,6,false
+Hockenheimring,Esteban Ocon,15,8,4,false
+Hungaroring,Esteban Ocon,17,13,0,false
+Circuit de Spa-Francorchamps,Esteban Ocon,3,6,8,false
+Autodromo Nazionale Monza,Esteban Ocon,8,6,8,false
+Marina Bay Street Circuit,Esteban Ocon,9,20,0,false
+Sochi Autodrom,Esteban Ocon,6,9,2,false
+Suzuka International Racing Course,Esteban Ocon,11,9,2,false
+Circuit of the Americas,Esteban Ocon,6,20,0,false
+Autódromo Hermanos Rodríguez,Esteban Ocon,11,11,0,false
+Interlagos Circuit,Esteban Ocon,18,14,0,false
+Yas Marina Circuit,Esteban Ocon,9,20,0,false
+Albert Park,Sergio Pérez,12,11,0,false
+Bahrain International Circuit,Sergio Pérez,12,16,0,false
+Shanghai International Circuit,Sergio Pérez,8,12,0,false
+Baku City Circuit,Sergio Pérez,8,3,15,false
+Circuit de Barcelona-Catalunya,Sergio Pérez,15,9,2,false
+Circuit de Monaco,Sergio Pérez,9,12,0,false
+Circuit Gilles-Villeneuve,Sergio Pérez,10,14,0,false
+Circuit Paul Ricard,Sergio Pérez,13,20,0,false
+Red Bull Ring,Sergio Pérez,15,7,6,false
+Silverstone Circuit,Sergio Pérez,12,10,1,false
+Hockenheimring,Sergio Pérez,10,7,6,false
+Hungaroring,Sergio Pérez,18,14,0,false
+Circuit de Spa-Francorchamps,Sergio Pérez,4,5,10,false
+Autodromo Nazionale Monza,Sergio Pérez,14,7,6,false
+Marina Bay Street Circuit,Sergio Pérez,7,16,0,false
+Sochi Autodrom,Sergio Pérez,8,10,1,false
+Suzuka International Racing Course,Sergio Pérez,9,7,6,false
+Circuit of the Americas,Sergio Pérez,10,8,4,false
+Autódromo Hermanos Rodríguez,Sergio Pérez,13,20,0,false
+Interlagos Circuit,Sergio Pérez,12,10,1,false
+Yas Marina Circuit,Sergio Pérez,14,8,4,false
+Albert Park,Fernando Alonso,10,5,10,false
+Bahrain International Circuit,Fernando Alonso,13,7,6,false
+Shanghai International Circuit,Fernando Alonso,13,7,6,false
+Baku City Circuit,Fernando Alonso,12,7,6,false
+Circuit de Barcelona-Catalunya,Fernando Alonso,8,8,4,false
+Circuit de Monaco,Fernando Alonso,7,20,0,false
+Circuit Gilles-Villeneuve,Fernando Alonso,14,20,0,false
+Circuit Paul Ricard,Fernando Alonso,16,16,0,false
+Red Bull Ring,Fernando Alonso,20,8,4,false
+Silverstone Circuit,Fernando Alonso,13,8,4,false
+Hockenheimring,Fernando Alonso,11,16,0,false
+Hungaroring,Fernando Alonso,11,8,4,false
+Circuit de Spa-Francorchamps,Fernando Alonso,14,20,0,false
+Autodromo Nazionale Monza,Fernando Alonso,13,20,0,false
+Marina Bay Street Circuit,Fernando Alonso,11,7,6,false
+Sochi Autodrom,Fernando Alonso,16,14,0,false
+Suzuka International Racing Course,Fernando Alonso,18,14,0,false
+Circuit of the Americas,Fernando Alonso,13,20,0,false
+Autódromo Hermanos Rodríguez,Fernando Alonso,12,20,0,false
+Interlagos Circuit,Fernando Alonso,17,17,0,false
+Yas Marina Circuit,Fernando Alonso,15,11,0,false
+Albert Park,Stoffel Vandoorne,11,9,2,false
+Bahrain International Circuit,Stoffel Vandoorne,14,8,4,false
+Shanghai International Circuit,Stoffel Vandoorne,14,13,0,false
+Baku City Circuit,Stoffel Vandoorne,16,9,2,false
+Circuit de Barcelona-Catalunya,Stoffel Vandoorne,11,20,0,false
+Circuit de Monaco,Stoffel Vandoorne,12,14,0,false
+Circuit Gilles-Villeneuve,Stoffel Vandoorne,15,16,0,false
+Circuit Paul Ricard,Stoffel Vandoorne,17,12,0,false
+Red Bull Ring,Stoffel Vandoorne,14,15,0,false
+Silverstone Circuit,Stoffel Vandoorne,17,11,0,false
+Hockenheimring,Stoffel Vandoorne,18,13,0,false
+Hungaroring,Stoffel Vandoorne,15,20,0,false
+Circuit de Spa-Francorchamps,Stoffel Vandoorne,20,15,0,false
+Autodromo Nazionale Monza,Stoffel Vandoorne,17,12,0,false
+Marina Bay Street Circuit,Stoffel Vandoorne,18,12,0,false
+Sochi Autodrom,Stoffel Vandoorne,15,16,0,false
+Suzuka International Racing Course,Stoffel Vandoorne,19,15,0,false
+Circuit of the Americas,Stoffel Vandoorne,17,11,0,false
+Autódromo Hermanos Rodríguez,Stoffel Vandoorne,15,8,4,false
+Interlagos Circuit,Stoffel Vandoorne,20,15,0,false
+Yas Marina Circuit,Stoffel Vandoorne,18,14,0,false
+Albert Park,Charles Leclerc,18,13,0,false
+Bahrain International Circuit,Charles Leclerc,19,12,0,false
+Shanghai International Circuit,Charles Leclerc,19,19,0,false
+Baku City Circuit,Charles Leclerc,13,6,8,false
+Circuit de Barcelona-Catalunya,Charles Leclerc,14,10,1,false
+Circuit de Monaco,Charles Leclerc,14,18,0,false
+Circuit Gilles-Villeneuve,Charles Leclerc,13,10,1,false
+Circuit Paul Ricard,Charles Leclerc,8,10,1,false
+Red Bull Ring,Charles Leclerc,17,9,2,false
+Silverstone Circuit,Charles Leclerc,9,20,0,false
+Hockenheimring,Charles Leclerc,9,15,0,false
+Hungaroring,Charles Leclerc,16,20,0,false
+Circuit de Spa-Francorchamps,Charles Leclerc,12,20,0,false
+Autodromo Nazionale Monza,Charles Leclerc,15,11,0,false
+Marina Bay Street Circuit,Charles Leclerc,13,9,2,false
+Sochi Autodrom,Charles Leclerc,7,7,6,false
+Suzuka International Racing Course,Charles Leclerc,10,20,0,false
+Circuit of the Americas,Charles Leclerc,9,20,0,false
+Autódromo Hermanos Rodríguez,Charles Leclerc,9,7,6,false
+Interlagos Circuit,Charles Leclerc,7,7,6,false
+Yas Marina Circuit,Charles Leclerc,8,7,6,false
+Albert Park,Marcus Ericsson,17,20,0,false
+Bahrain International Circuit,Marcus Ericsson,17,9,2,false
+Shanghai International Circuit,Marcus Ericsson,20,16,0,false
+Baku City Circuit,Marcus Ericsson,18,11,0,false
+Circuit de Barcelona-Catalunya,Marcus Ericsson,17,13,0,false
+Circuit de Monaco,Marcus Ericsson,16,11,0,false
+Circuit Gilles-Villeneuve,Marcus Ericsson,18,15,0,false
+Circuit Paul Ricard,Marcus Ericsson,15,13,0,false
+Red Bull Ring,Marcus Ericsson,18,10,1,false
+Silverstone Circuit,Marcus Ericsson,15,20,0,false
+Hockenheimring,Marcus Ericsson,13,9,2,false
+Hungaroring,Marcus Ericsson,14,15,0,false
+Circuit de Spa-Francorchamps,Marcus Ericsson,13,10,1,false
+Autodromo Nazionale Monza,Marcus Ericsson,18,15,0,false
+Marina Bay Street Circuit,Marcus Ericsson,14,11,0,false
+Sochi Autodrom,Marcus Ericsson,10,13,0,false
+Suzuka International Racing Course,Marcus Ericsson,20,12,0,false
+Circuit of the Americas,Marcus Ericsson,16,10,1,false
+Autódromo Hermanos Rodríguez,Marcus Ericsson,10,9,2,false
+Interlagos Circuit,Marcus Ericsson,6,20,0,false
+Yas Marina Circuit,Marcus Ericsson,12,20,0,false
+Albert Park,Kevin Magnussen,5,20,0,false
+Bahrain International Circuit,Kevin Magnussen,6,5,10,false
+Shanghai International Circuit,Kevin Magnussen,11,10,1,false
+Baku City Circuit,Kevin Magnussen,15,13,0,false
+Circuit de Barcelona-Catalunya,Kevin Magnussen,7,6,8,false
+Circuit de Monaco,Kevin Magnussen,19,13,0,false
+Circuit Gilles-Villeneuve,Kevin Magnussen,11,13,0,false
+Circuit Paul Ricard,Kevin Magnussen,9,6,8,false
+Red Bull Ring,Kevin Magnussen,8,5,10,false
+Silverstone Circuit,Kevin Magnussen,7,9,2,false
+Hockenheimring,Kevin Magnussen,5,11,0,false
+Hungaroring,Kevin Magnussen,9,7,6,false
+Circuit de Spa-Francorchamps,Kevin Magnussen,9,8,4,false
+Autodromo Nazionale Monza,Kevin Magnussen,11,16,0,false
+Marina Bay Street Circuit,Kevin Magnussen,16,18,0,true
+Sochi Autodrom,Kevin Magnussen,5,8,4,false
+Suzuka International Racing Course,Kevin Magnussen,12,20,0,false
+Circuit of the Americas,Kevin Magnussen,12,20,0,false
+Autódromo Hermanos Rodríguez,Kevin Magnussen,16,15,0,false
+Interlagos Circuit,Kevin Magnussen,10,9,2,false
+Yas Marina Circuit,Kevin Magnussen,13,10,1,false
+Albert Park,Romain Grosjean,6,20,0,false
+Bahrain International Circuit,Romain Grosjean,16,13,0,false
+Shanghai International Circuit,Romain Grosjean,10,17,0,false
+Baku City Circuit,Romain Grosjean,20,20,0,false
+Circuit de Barcelona-Catalunya,Romain Grosjean,10,20,0,false
+Circuit de Monaco,Romain Grosjean,18,15,0,false
+Circuit Gilles-Villeneuve,Romain Grosjean,20,12,0,false
+Circuit Paul Ricard,Romain Grosjean,10,11,0,false
+Red Bull Ring,Romain Grosjean,5,4,12,false
+Silverstone Circuit,Romain Grosjean,8,20,0,false
+Hockenheimring,Romain Grosjean,6,6,8,false
+Hungaroring,Romain Grosjean,10,10,1,false
+Circuit de Spa-Francorchamps,Romain Grosjean,5,7,6,false
+Autodromo Nazionale Monza,Romain Grosjean,6,20,0,false
+Marina Bay Street Circuit,Romain Grosjean,8,15,0,false
+Sochi Autodrom,Romain Grosjean,9,11,0,false
+Suzuka International Racing Course,Romain Grosjean,5,8,4,false
+Circuit of the Americas,Romain Grosjean,8,20,0,false
+Autódromo Hermanos Rodríguez,Romain Grosjean,18,16,0,false
+Interlagos Circuit,Romain Grosjean,8,8,4,false
+Yas Marina Circuit,Romain Grosjean,7,9,2,false
